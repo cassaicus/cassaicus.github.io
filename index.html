@@ -10,7 +10,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -101,33 +102,45 @@
     <header class="sticky top-0 z-50 px-4 sm:px-6 py-4">
         <nav class="max-w-6xl mx-auto glass-panel rounded-full px-5 py-2.5 flex items-center justify-between">
             <a href="#" class="flex items-center space-x-3 group">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                <div
+                    class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
                     M
                 </div>
-                <span class="font-bold tracking-tight text-slate-200 text-sm sm:text-base group-hover:text-white transition-colors">
-                    Hirotoshi MAKINO <span class="text-xs text-indigo-400 font-normal ml-1">Apps</span>
+                <span
+                    class="font-bold tracking-tight text-slate-200 text-sm sm:text-base group-hover:text-white transition-colors">
+                    <span class="text-xs text-indigo-400 font-normal ml-1">Apps</span>
                 </span>
             </a>
 
             <!-- Quick Jump Navigation -->
             <div class="hidden md:flex items-center space-x-1 text-xs font-medium text-slate-400">
-                <a href="#resolution-changer" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Resolution Changer</a>
-                <a href="#viewx4" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">ViewX4</a>
-                <a href="#ai-manga-translator" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">AI Manga Translator</a>
-                <a href="#manga-reader" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Manga Reader</a>
-                <a href="#screenshot-crop" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Screenshot Crop</a>
+                <a href="#resolution-changer"
+                    class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Resolution
+                    Changer</a>
+                <a href="#viewx4"
+                    class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">ViewX4</a>
+                <a href="#ai-manga-translator"
+                    class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">AI Manga
+                    Translator</a>
+                <a href="#manga-reader"
+                    class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Manga Reader</a>
+                <a href="#screenshot-crop"
+                    class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Screenshot Crop</a>
             </div>
 
             <!-- Language Switcher & App Store Link -->
             <div class="flex items-center space-x-2">
                 <div class="glass-panel p-0.5 rounded-full flex text-xs">
-                    <button id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full font-semibold transition-all bg-indigo-600 text-white shadow-sm">EN</button>
-                    <button id="btn-ja" onclick="setLanguage('ja')" class="px-2.5 py-1 rounded-full font-semibold text-slate-400 hover:text-white transition-all">JA</button>
+                    <button id="btn-en" onclick="setLanguage('en')"
+                        class="px-2.5 py-1 rounded-full font-semibold transition-all bg-indigo-600 text-white shadow-sm">EN</button>
+                    <button id="btn-ja" onclick="setLanguage('ja')"
+                        class="px-2.5 py-1 rounded-full font-semibold text-slate-400 hover:text-white transition-all">JA</button>
                 </div>
                 <a href="https://apps.apple.com/developer/hirotoshi-makino/id1720846610" target="_blank" rel="noopener"
                     class="hidden sm:inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-200 bg-white/10 hover:bg-white/15 px-3.5 py-1.5 rounded-full transition-all border border-white/10">
                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 170 170">
-                        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                        <path
+                            d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z" />
                     </svg>
                     <span>App Store</span>
                 </a>
@@ -137,7 +150,8 @@
 
     <!-- Hero Section -->
     <section class="relative max-w-6xl mx-auto px-6 pt-12 pb-16 text-center">
-        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-6">
+        <div
+            class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-6">
             <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
             <span data-i18n="hero-badge">Native Apps for macOS & iOS</span>
         </div>
@@ -145,19 +159,26 @@
             Crafted for <span class="gradient-text">Speed & Focus</span>
         </h1>
         <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-8" data-i18n="hero-desc">
-            Lightweight, distraction-free native utilities and AI-powered reading tools designed to elevate your everyday workflow.
+            Lightweight, distraction-free native utilities and AI-powered reading tools designed to elevate your
+            everyday workflow.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400">
             <span class="flex items-center space-x-1.5 glass-panel px-3 py-1.5 rounded-full">
-                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
                 <span data-i18n="badge-privacy">100% Privacy Focused</span>
             </span>
             <span class="flex items-center space-x-1.5 glass-panel px-3 py-1.5 rounded-full">
-                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
                 <span data-i18n="badge-apple">Apple Silicon Optimized</span>
             </span>
             <span class="flex items-center space-x-1.5 glass-panel px-3 py-1.5 rounded-full">
-                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
                 <span data-i18n="badge-free">Free to Download</span>
             </span>
         </div>
@@ -176,34 +197,47 @@
                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-indigo-900/30 border border-white/10 flex-shrink-0">
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Resolution Changer 2026</h2>
-                                <span class="badge bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">macOS</span>
-                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Resolution Changer
+                                    2026</h2>
+                                <span
+                                    class="badge bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">macOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                    data-i18n="tag-free">Free</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="rc-subtitle">Menu bar utility to switch screen resolutions instantly</p>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="rc-subtitle">Menu bar utility to
+                                switch screen resolutions instantly</p>
                         </div>
                     </div>
 
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="rc-desc">
-                        A lightweight, macOS-native menu bar utility that eliminates the friction of digging through System Settings. Switch screen resolutions with a single click right from your menu bar. Perfect for designers testing responsiveness, developers debugging multi-monitor setups, and gamers seeking optimal display rates.
+                        A lightweight, macOS-native menu bar utility that eliminates the friction of digging through
+                        System Settings. Switch screen resolutions with a single click right from your menu bar. Perfect
+                        for designers testing responsiveness, developers debugging multi-monitor setups, and gamers
+                        seeking optimal display rates.
                     </p>
 
                     <div class="grid sm:grid-cols-2 gap-3 pt-2">
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-indigo-300 mb-1" data-i18n="rc-f1-t">⚡ 1-Click Menu Bar Control</div>
-                            <div class="text-xs text-slate-400" data-i18n="rc-f1-d">Instant resolution switching with zero clutter and no open windows.</div>
+                            <div class="text-xs font-semibold text-indigo-300 mb-1" data-i18n="rc-f1-t">⚡ 1-Click Menu
+                                Bar Control</div>
+                            <div class="text-xs text-slate-400" data-i18n="rc-f1-d">Instant resolution switching with
+                                zero clutter and no open windows.</div>
                         </div>
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-indigo-300 mb-1" data-i18n="rc-f2-t">⭐ Smart Favorites</div>
-                            <div class="text-xs text-slate-400" data-i18n="rc-f2-d">Pin your most-used resolutions for an ultra-fast, streamlined workflow.</div>
+                            <div class="text-xs font-semibold text-indigo-300 mb-1" data-i18n="rc-f2-t">⭐ Smart
+                                Favorites</div>
+                            <div class="text-xs text-slate-400" data-i18n="rc-f2-d">Pin your most-used resolutions for
+                                an ultra-fast, streamlined workflow.</div>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="https://apps.apple.com/us/app/resolution-changer-2026/id6749854327?mt=12" target="_blank" rel="noopener"
+                        <a href="https://apps.apple.com/us/app/resolution-changer-2026/id6749854327?mt=12"
+                            target="_blank" rel="noopener"
                             class="inline-flex items-center space-x-2 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50 transition-all active:scale-95">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
-                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                                <path
+                                    d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z" />
                             </svg>
                             <span data-i18n="btn-view-mac">View on Mac App Store</span>
                         </a>
@@ -211,7 +245,8 @@
                 </div>
 
                 <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
+                    <div
+                        class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/74/1a/7b741a9d-5527-ae17-429b-1a3db1b1f450/_U540d_U79f0_U672a_U8a2d_U5b9a2.png/800x500bb.jpg"
                             alt="Resolution Changer 2026 Preview"
                             class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
@@ -230,34 +265,46 @@
                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-cyan-900/30 border border-white/10 flex-shrink-0">
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Image Viewer - ViewX4</h2>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Image Viewer -
+                                    ViewX4</h2>
                                 <span class="badge bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">macOS</span>
-                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                    data-i18n="tag-free">Free</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="viewx4-subtitle">Borderless transparent image viewer with 4× AI super-resolution</p>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="viewx4-subtitle">Borderless
+                                transparent image viewer with 4× AI super-resolution</p>
                         </div>
                     </div>
 
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="viewx4-desc">
-                        Lightning-fast, distraction-free viewing. No title bars, no clutter—just pure, borderless edge-to-edge viewing where images float cleanly on your screen. Features 4× AI Super-Resolution powered by the Apple Silicon Neural Engine to upscale low-res illustrations, manga, and photos without blurriness.
+                        Lightning-fast, distraction-free viewing. No title bars, no clutter—just pure, borderless
+                        edge-to-edge viewing where images float cleanly on your screen. Features 4× AI Super-Resolution
+                        powered by the Apple Silicon Neural Engine to upscale low-res illustrations, manga, and photos
+                        without blurriness.
                     </p>
 
                     <div class="grid sm:grid-cols-2 gap-3 pt-2">
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-cyan-300 mb-1" data-i18n="viewx4-f1-t">🔍 4× AI Super-Resolution</div>
-                            <div class="text-xs text-slate-400" data-i18n="viewx4-f1-d">Upscale images up to 4× locally using Neural Engine with zero limits.</div>
+                            <div class="text-xs font-semibold text-cyan-300 mb-1" data-i18n="viewx4-f1-t">🔍 4× AI
+                                Super-Resolution</div>
+                            <div class="text-xs text-slate-400" data-i18n="viewx4-f1-d">Upscale images up to 4× locally
+                                using Neural Engine with zero limits.</div>
                         </div>
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-cyan-300 mb-1" data-i18n="viewx4-f2-t">✨ True Borderless Canvas</div>
-                            <div class="text-xs text-slate-400" data-i18n="viewx4-f2-d">Transparent background and fluid keyboard/mouse wheel navigation.</div>
+                            <div class="text-xs font-semibold text-cyan-300 mb-1" data-i18n="viewx4-f2-t">✨ True
+                                Borderless Canvas</div>
+                            <div class="text-xs text-slate-400" data-i18n="viewx4-f2-d">Transparent background and fluid
+                                keyboard/mouse wheel navigation.</div>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="https://apps.apple.com/us/app/image-viewer-viewx4/id6749888783?mt=12" target="_blank" rel="noopener"
+                        <a href="https://apps.apple.com/us/app/image-viewer-viewx4/id6749888783?mt=12" target="_blank"
+                            rel="noopener"
                             class="inline-flex items-center space-x-2 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-cyan-600/30 hover:shadow-cyan-600/50 transition-all active:scale-95">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
-                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                                <path
+                                    d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z" />
                             </svg>
                             <span data-i18n="btn-view-mac">View on Mac App Store</span>
                         </a>
@@ -265,7 +312,8 @@
                 </div>
 
                 <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
+                    <div
+                        class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9a/8a/0d/9a8a0d95-fe79-062c-0a75-b850da7dd987/viewx4412.jpg/800x500bb.jpg"
                             alt="ViewX4 Preview"
                             class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
@@ -284,34 +332,47 @@
                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-violet-900/30 border border-white/10 flex-shrink-0">
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">AI Manga Translator</h2>
-                                <span class="badge bg-violet-500/20 text-violet-300 border border-violet-500/30">macOS</span>
-                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">AI Manga Translator
+                                </h2>
+                                <span
+                                    class="badge bg-violet-500/20 text-violet-300 border border-violet-500/30">macOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                    data-i18n="tag-free">Free</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="amt-subtitle">Local AI manga image translator for Mac</p>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="amt-subtitle">Local AI manga image
+                                translator for Mac</p>
                         </div>
                     </div>
 
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="amt-desc">
-                        Enjoy Japanese manga in your own language right on your Mac. Using advanced on-device AI running locally on the Apple Silicon Neural Engine, speech bubbles are instantly detected and translated into English, Spanish, French, German, and more—while completely preserving the original artwork.
+                        Enjoy Japanese manga in your own language right on your Mac. Using advanced on-device AI running
+                        locally on the Apple Silicon Neural Engine, speech bubbles are instantly detected and translated
+                        into English, Spanish, French, German, and more—while completely preserving the original
+                        artwork.
                     </p>
 
                     <div class="grid sm:grid-cols-2 gap-3 pt-2">
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-violet-300 mb-1" data-i18n="amt-f1-t">🔒 100% Local & Private</div>
-                            <div class="text-xs text-slate-400" data-i18n="amt-f1-d">All translation runs on-device. No data collection, no cloud uploads.</div>
+                            <div class="text-xs font-semibold text-violet-300 mb-1" data-i18n="amt-f1-t">🔒 100% Local &
+                                Private</div>
+                            <div class="text-xs text-slate-400" data-i18n="amt-f1-d">All translation runs on-device. No
+                                data collection, no cloud uploads.</div>
                         </div>
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-violet-300 mb-1" data-i18n="amt-f2-t">🎨 Preserves Original Art</div>
-                            <div class="text-xs text-slate-400" data-i18n="amt-f2-d">Only text in speech bubbles is replaced; the original art remains untouched.</div>
+                            <div class="text-xs font-semibold text-violet-300 mb-1" data-i18n="amt-f2-t">🎨 Preserves
+                                Original Art</div>
+                            <div class="text-xs text-slate-400" data-i18n="amt-f2-d">Only text in speech bubbles is
+                                replaced; the original art remains untouched.</div>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="https://apps.apple.com/us/app/ai-manga-translator/id6753212887?mt=12" target="_blank" rel="noopener"
+                        <a href="https://apps.apple.com/us/app/ai-manga-translator/id6753212887?mt=12" target="_blank"
+                            rel="noopener"
                             class="inline-flex items-center space-x-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-violet-600/30 hover:shadow-violet-600/50 transition-all active:scale-95">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
-                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                                <path
+                                    d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z" />
                             </svg>
                             <span data-i18n="btn-view-mac">View on Mac App Store</span>
                         </a>
@@ -319,7 +380,8 @@
                 </div>
 
                 <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
+                    <div
+                        class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bf/0c/d4/bf0cd46b-2962-9b6d-871a-a80676ba7174/026-02-15_19.45.28.jpg/800x500bb.jpg"
                             alt="AI Manga Translator Preview"
                             class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
@@ -338,34 +400,46 @@
                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-rose-900/30 border border-white/10 flex-shrink-0">
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Manga Reader: AI Translator</h2>
-                                <span class="badge bg-rose-500/20 text-rose-300 border border-rose-500/30">iOS / iPadOS</span>
-                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Manga Reader: AI
+                                    Translator</h2>
+                                <span class="badge bg-rose-500/20 text-rose-300 border border-rose-500/30">iOS /
+                                    iPadOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                    data-i18n="tag-free">Free</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="mr-subtitle">Read any Japanese manga site instantly in your language</p>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="mr-subtitle">Read any Japanese manga
+                                site instantly in your language</p>
                         </div>
                     </div>
 
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="mr-desc">
-                        Read online manga websites, local files (ZIP, RAR, images), and cloud storage with seamless one-tap AI translation. Features side-by-side dialogue comparison, AI nuances explanations, story guides, and vocabulary building to help you learn Japanese naturally through manga.
+                        Read online manga websites, local files (ZIP, RAR, images), and cloud storage with seamless
+                        one-tap AI translation. Features side-by-side dialogue comparison, AI nuances explanations,
+                        story guides, and vocabulary building to help you learn Japanese naturally through manga.
                     </p>
 
                     <div class="grid sm:grid-cols-2 gap-3 pt-2">
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-rose-300 mb-1" data-i18n="mr-f1-t">🌐 20+ Languages Supported</div>
-                            <div class="text-xs text-slate-400" data-i18n="mr-f1-d">English, Spanish, French, German, Chinese, Korean, and many more.</div>
+                            <div class="text-xs font-semibold text-rose-300 mb-1" data-i18n="mr-f1-t">🌐 20+ Languages
+                                Supported</div>
+                            <div class="text-xs text-slate-400" data-i18n="mr-f1-d">English, Spanish, French, German,
+                                Chinese, Korean, and many more.</div>
                         </div>
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-rose-300 mb-1" data-i18n="mr-f2-t">📖 Learn While Reading</div>
-                            <div class="text-xs text-slate-400" data-i18n="mr-f2-d">Side-by-side dialogue comparison, vocabulary list, and AI nuance guides.</div>
+                            <div class="text-xs font-semibold text-rose-300 mb-1" data-i18n="mr-f2-t">📖 Learn While
+                                Reading</div>
+                            <div class="text-xs text-slate-400" data-i18n="mr-f2-d">Side-by-side dialogue comparison,
+                                vocabulary list, and AI nuance guides.</div>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="https://apps.apple.com/us/app/manga-reader-ai-translator/id6755601184" target="_blank" rel="noopener"
+                        <a href="https://apps.apple.com/us/app/manga-reader-ai-translator/id6755601184" target="_blank"
+                            rel="noopener"
                             class="inline-flex items-center space-x-2 bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-rose-600/30 hover:shadow-rose-600/50 transition-all active:scale-95">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
-                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                                <path
+                                    d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z" />
                             </svg>
                             <span data-i18n="btn-view-ios">View on App Store</span>
                         </a>
@@ -373,7 +447,8 @@
                 </div>
 
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 max-w-xs group">
+                    <div
+                        class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 max-w-xs group">
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/04/bb/1d04bbf5-c02f-1436-7b32-726ec2ff6a83/_U30b9_U30e9_U30a4_U30b9EN1.jpg/320x480bb.jpg"
                             alt="Manga Reader Preview"
                             class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
@@ -392,34 +467,46 @@
                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-amber-900/30 border border-white/10 flex-shrink-0">
                         <div>
                             <div class="flex flex-wrap items-center gap-2 mb-1">
-                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">eBook Comic Screenshot Crop</h2>
-                                <span class="badge bg-amber-500/20 text-amber-300 border border-amber-500/30">macOS</span>
-                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">eBook Comic
+                                    Screenshot Crop</h2>
+                                <span
+                                    class="badge bg-amber-500/20 text-amber-300 border border-amber-500/30">macOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                    data-i18n="tag-free">Free</span>
                             </div>
-                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="crop-subtitle">Batch crop large numbers of screenshots with precision and speed</p>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="crop-subtitle">Batch crop large
+                                numbers of screenshots with precision and speed</p>
                         </div>
                     </div>
 
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="crop-desc">
-                        Free yourself from tedious, repetitive manual image cropping. A macOS utility app purpose-built to batch-crop large numbers of screenshots at identical size and position in seconds. Fully supports JPG, JPEG, PNG, and WebP.
+                        Free yourself from tedious, repetitive manual image cropping. A macOS utility app purpose-built
+                        to batch-crop large numbers of screenshots at identical size and position in seconds. Fully
+                        supports JPG, JPEG, PNG, and WebP.
                     </p>
 
                     <div class="grid sm:grid-cols-2 gap-3 pt-2">
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-amber-300 mb-1" data-i18n="crop-f1-t">⚡ High-Speed Batch Cropping</div>
-                            <div class="text-xs text-slate-400" data-i18n="crop-f1-d">Process dozens of screenshots at once with fixed dimension presets.</div>
+                            <div class="text-xs font-semibold text-amber-300 mb-1" data-i18n="crop-f1-t">⚡ High-Speed
+                                Batch Cropping</div>
+                            <div class="text-xs text-slate-400" data-i18n="crop-f1-d">Process dozens of screenshots at
+                                once with fixed dimension presets.</div>
                         </div>
                         <div class="glass-panel p-3.5 rounded-xl">
-                            <div class="text-xs font-semibold text-amber-300 mb-1" data-i18n="crop-f2-t">📁 Wide Format Support</div>
-                            <div class="text-xs text-slate-400" data-i18n="crop-f2-d">Seamlessly input and export JPG, PNG, and WebP formats.</div>
+                            <div class="text-xs font-semibold text-amber-300 mb-1" data-i18n="crop-f2-t">📁 Wide Format
+                                Support</div>
+                            <div class="text-xs text-slate-400" data-i18n="crop-f2-d">Seamlessly input and export JPG,
+                                PNG, and WebP formats.</div>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="https://apps.apple.com/us/app/ebook-comic-screenshot-crop/id6756086719?mt=12" target="_blank" rel="noopener"
+                        <a href="https://apps.apple.com/us/app/ebook-comic-screenshot-crop/id6756086719?mt=12"
+                            target="_blank" rel="noopener"
                             class="inline-flex items-center space-x-2 bg-gradient-to-r from-amber-600 to-indigo-600 hover:from-amber-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-amber-600/30 hover:shadow-amber-600/50 transition-all active:scale-95">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
-                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                                <path
+                                    d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z" />
                             </svg>
                             <span data-i18n="btn-view-mac">View on Mac App Store</span>
                         </a>
@@ -427,7 +514,8 @@
                 </div>
 
                 <div class="lg:col-span-5">
-                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
+                    <div
+                        class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
                         <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f0/f1/e5/f0f1e584-f5c8-43e3-5209-13ee2d396e4e/MRclop.png/800x500bb.jpg"
                             alt="eBook Comic Screenshot Crop Preview"
                             class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
@@ -442,21 +530,24 @@
     <footer class="border-t border-white/10 py-12 px-6 bg-slate-950/60 text-slate-400 text-xs">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex items-center space-x-3">
-                <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xs">
+                <div
+                    class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xs">
                     M
                 </div>
-                <span class="font-bold text-slate-200">Hirotoshi MAKINO</span>
+                <span class="font-bold text-slate-200"></span>
                 <span class="text-slate-500">|</span>
                 <span>macOS & iOS Apps</span>
             </div>
 
             <div class="text-center md:text-right text-slate-500">
-                &copy; <span id="year">2026</span> Hirotoshi MAKINO. All rights reserved.
+                &copy; <span id="year">2026</span> cassaicus.com All rights reserved.
             </div>
 
             <div class="flex items-center space-x-6">
-                <a href="https://apps.apple.com/developer/hirotoshi-makino/id1720846610" target="_blank" rel="noopener" class="hover:text-white transition-colors">Developer Profile</a>
-                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Standard EULA</a>
+                <a href="https://apps.apple.com/developer/hirotoshi-makino/id1720846610" target="_blank" rel="noopener"
+                    class="hover:text-white transition-colors">Developer Profile</a>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank"
+                    rel="noopener" class="hover:text-white transition-colors">Standard EULA</a>
             </div>
         </div>
     </footer>
@@ -584,7 +675,7 @@
 
             try {
                 localStorage.setItem('preferred_lang', lang);
-            } catch (e) {}
+            } catch (e) { }
         }
 
         // Auto-detect browser language
