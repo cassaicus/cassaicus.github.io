@@ -4,370 +4,599 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manga Translation Series - AI-Powered Manga Reading</title>
+    <title>Hirotoshi MAKINO - macOS & iOS Apps</title>
+    <meta name="description"
+        content="Explore native macOS and iOS apps crafted for speed, minimalism, and focus. Resolution Changer, Image Viewer ViewX4, Manga Readers & AI Translators.">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --primary: 235 85% 65%;
-            --primary-foreground: 0 0% 100%;
-            --background: 220 33% 98%;
-            --foreground: 220 40% 10%;
-            --card: 0 0% 100%;
-            --card-foreground: 220 40% 10%;
-            --glass: 0 0% 100% / 0.6;
-            --glass-border: 0 0% 100% / 0.8;
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --accent: #06b6d4;
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
-            background-color: hsl(var(--background));
-            color: hsl(var(--foreground));
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
             overflow-x: hidden;
         }
 
-        .glass {
-            background: var(--glass);
+        .glass-panel {
+            background: rgba(18, 24, 38, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(18, 24, 38, 0.6);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .hero-gradient {
-            background: radial-gradient(circle at 50% 50%, hsla(var(--primary) / 0.1) 0%, transparent 70%);
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(79, 70, 229, 0.25);
         }
 
-        .text-gradient {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        .gradient-text {
+            background: linear-gradient(135deg, #a5b4fc 0%, #818cf8 50%, #38bdf8 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .gradient-border {
+            position: relative;
         }
 
-        .reveal {
-            animation: fadeInUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .blob {
+        .gradient-border::after {
+            content: '';
             position: absolute;
-            width: 500px;
-            height: 500px;
-            background: hsla(var(--primary) / 0.15);
-            filter: blur(80px);
-            border-radius: 50%;
-            z-index: -1;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.6), rgba(56, 189, 248, 0.3), rgba(255, 255, 255, 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
         }
 
-        .feature-card {
-            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.025em;
         }
 
-        .feature-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px -20px hsla(var(--primary) / 0.2);
-            border-color: hsla(var(--primary) / 0.3);
+        /* Smooth smooth scroll */
+        html {
+            scroll-behavior: smooth;
         }
     </style>
 </head>
 
-<body class="selection:bg-indigo-100 selection:text-indigo-900">
+<body class="selection:bg-indigo-500/30 selection:text-indigo-200">
 
-    <!-- Navbar -->
-    <nav class="sticky top-0 z-50 transition-all duration-300">
-        <div
-            class="glass max-w-6xl mx-auto my-4 px-6 py-3 rounded-full flex items-center justify-between border border-white/40">
-            <div class="flex items-center space-x-3">
-                <div class="flex -space-x-2">
-                    <img src="bb.jpg" alt="Manga Web Translator" class="w-8 h-8 rounded-lg shadow-md border-2 border-white relative z-10">
-                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/bb/03/a3bb0383-3f2b-be3b-1d78-8eb74ce66e05/TransIcon-0-0-85-220-0-6-0-2x-sRGB.png/512x512bb.png" alt="AI Manga Translator" class="w-8 h-8 rounded-lg shadow-md border-2 border-white relative z-0">
+    <!-- Ambient background glows -->
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+        <div class="absolute -top-40 left-1/4 w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/3 -right-20 w-[450px] h-[450px] bg-cyan-600/15 rounded-full blur-[130px]"></div>
+        <div class="absolute -bottom-40 left-1/3 w-[600px] h-[600px] bg-violet-600/15 rounded-full blur-[140px]"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 px-4 sm:px-6 py-4">
+        <nav class="max-w-6xl mx-auto glass-panel rounded-full px-5 py-2.5 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    M
                 </div>
-                <span class="text-lg font-bold tracking-tight hidden sm:inline-block text-gradient">Manga Translation Series</span>
+                <span class="font-bold tracking-tight text-slate-200 text-sm sm:text-base group-hover:text-white transition-colors">
+                    Hirotoshi MAKINO <span class="text-xs text-indigo-400 font-normal ml-1">Apps</span>
+                </span>
+            </a>
+
+            <!-- Quick Jump Navigation -->
+            <div class="hidden md:flex items-center space-x-1 text-xs font-medium text-slate-400">
+                <a href="#resolution-changer" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Resolution Changer</a>
+                <a href="#viewx4" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">ViewX4</a>
+                <a href="#ai-manga-translator" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">AI Manga Translator</a>
+                <a href="#manga-reader" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Manga Reader</a>
+                <a href="#screenshot-crop" class="px-3 py-1.5 rounded-lg hover:text-white hover:bg-white/5 transition-all">Screenshot Crop</a>
             </div>
-            <div class="flex items-center space-x-1 sm:space-x-4">
-                <a href="#web-translator" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-indigo-600 px-2 py-1 transition-colors">Web</a>
-                <a href="#ai-translator" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-indigo-600 px-2 py-1 transition-colors">AI (Images)</a>
-                <a href="https://apps.apple.com/us/app/manga-web-translator/id6755601184"
-                    class="bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] sm:text-xs font-semibold py-2 px-3 sm:px-5 rounded-full transition-all shadow-lg hover:shadow-indigo-500/25 active:scale-95">
-                    Get Apps
+
+            <!-- Language Switcher & App Store Link -->
+            <div class="flex items-center space-x-2">
+                <div class="glass-panel p-0.5 rounded-full flex text-xs">
+                    <button id="btn-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full font-semibold transition-all bg-indigo-600 text-white shadow-sm">EN</button>
+                    <button id="btn-ja" onclick="setLanguage('ja')" class="px-2.5 py-1 rounded-full font-semibold text-slate-400 hover:text-white transition-all">JA</button>
+                </div>
+                <a href="https://apps.apple.com/developer/hirotoshi-makino/id1720846610" target="_blank" rel="noopener"
+                    class="hidden sm:inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-200 bg-white/10 hover:bg-white/15 px-3.5 py-1.5 rounded-full transition-all border border-white/10">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 170 170">
+                        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                    </svg>
+                    <span>App Store</span>
                 </a>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <!-- Hero Section -->
-    <section id="web-translator" class="relative max-w-7xl mx-auto px-6 pt-20 pb-32 overflow-hidden">
-        <div class="blob -top-20 -left-20 animate-pulse"></div>
-        <div class="blob top-1/2 -right-20 opacity-50 delay-1000"></div>
+    <section class="relative max-w-6xl mx-auto px-6 pt-12 pb-16 text-center">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+            <span data-i18n="hero-badge">Native Apps for macOS & iOS</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+            Crafted for <span class="gradient-text">Speed & Focus</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-8" data-i18n="hero-desc">
+            Lightweight, distraction-free native utilities and AI-powered reading tools designed to elevate your everyday workflow.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400">
+            <span class="flex items-center space-x-1.5 glass-panel px-3 py-1.5 rounded-full">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span data-i18n="badge-privacy">100% Privacy Focused</span>
+            </span>
+            <span class="flex items-center space-x-1.5 glass-panel px-3 py-1.5 rounded-full">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span data-i18n="badge-apple">Apple Silicon Optimized</span>
+            </span>
+            <span class="flex items-center space-x-1.5 glass-panel px-3 py-1.5 rounded-full">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span data-i18n="badge-free">Free to Download</span>
+            </span>
+        </div>
+    </section>
 
-        <div class="grid lg:grid-cols-12 gap-16 items-center">
-            <div class="lg:col-span-7 text-center lg:text-left reveal">
-                <div
-                    class="inline-flex items-center space-x-2 bg-indigo-50 text-indigo-600 px-4 py-1.5 rounded-full text-sm font-semibold mb-8 border border-indigo-100">
-                    <span class="relative flex h-2 w-2">
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-                    </span>
-                    <span>Manga Web Translator</span>
-                </div>
-                <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] mb-8 tracking-tight">
-                    Read Manga in <br><span class="text-gradient">Your Language</span>
-                </h1>
-                <p class="text-xl text-slate-500 mb-12 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                    Experience seamless web manga reading with instant one-tap AI translation. Powered by on-device
-                    processing for 100% privacy.
-                </p>
-                <div
-                    class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-6">
-                    <a href="https://apps.apple.com/us/app/manga-web-translator/id6755601184"
-                        class="transform transition-all hover:scale-105 active:scale-95">
-                        <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1733011200"
-                            alt="App Store" class="h-14 shadow-2xl rounded-xl">
-                    </a>
-                </div>
-            </div>
+    <!-- Apps Showcase -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-24 space-y-16">
 
-            <div class="lg:col-span-5 relative reveal" style="animation-delay: 0.2s;">
-                <div class="animate-float relative z-10 mx-auto max-w-[300px]">
-                    <div
-                        class="p-3 bg-white/40 backdrop-blur-3xl rounded-[3.5rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-white/60">
-                        <div class="rounded-[2.8rem] overflow-hidden border-4 border-slate-900 shadow-inner">
-                            <img src="2025-12-09.png" alt="App Preview" class="w-full">
+        <!-- App 1: Resolution Changer 2026 -->
+        <section id="resolution-changer" class="glass-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/80/6f/cc806ff5-b562-50f6-9f01-c2c798889ea8/rc2026-0-0-85-220-0-6-0-2x.png/512x512bb.png"
+                            alt="Resolution Changer 2026 Icon"
+                            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-indigo-900/30 border border-white/10 flex-shrink-0">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Resolution Changer 2026</h2>
+                                <span class="badge bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">macOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="rc-subtitle">Menu bar utility to switch screen resolutions instantly</p>
                         </div>
                     </div>
-                    <!-- Decorative floating elements -->
-                    <div
-                        class="absolute -top-4 -right-4 w-16 h-16 bg-white/80 backdrop-blur-xl rounded-2xl shadow-xl flex items-center justify-center text-2xl border border-white animate-bounce">
-                        ✨</div>
-                    <div
-                        class="absolute -bottom-6 -left-6 w-20 h-20 bg-indigo-600 rounded-full shadow-2xl flex items-center justify-center text-white text-3xl border-4 border-white">
-                        🇯🇵</div>
-                </div>
-                <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 to-transparent blur-3xl rounded-full">
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Features Section -->
-    <section class="py-32 bg-slate-50 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-24 reveal">
-                <h2 class="text-4xl font-bold mb-6">Why Readers Love It</h2>
-                <p class="text-slate-500 max-w-2xl mx-auto text-lg">Powerful features designed to make your reading
-                    experience effortless.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="feature-card glass p-10 rounded-3xl border-slate-200/50 reveal"
-                    style="animation-delay: 0.1s;">
-                    <div
-                        class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-8 shadow-lg shadow-indigo-200">
-                        ⚡
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Instant Translation</h3>
-                    <p class="text-slate-500 leading-relaxed">No more app-switching. Tap the button and watch dialogue
-                        transform instantly right on the page.</p>
-                </div>
-
-                <div class="feature-card glass p-10 rounded-3xl border-slate-200/50 reveal"
-                    style="animation-delay: 0.2s;">
-                    <div
-                        class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-8 shadow-lg shadow-indigo-200">
-                        ✨
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Natural Overlay</h3>
-                    <p class="text-slate-500 leading-relaxed">Text is intelligently placed within speech bubbles,
-                        preserving the original art and composition.</p>
-                </div>
-
-                <div class="feature-card glass p-10 rounded-3xl border-slate-200/50 reveal"
-                    style="animation-delay: 0.3s;">
-                    <div
-                        class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-8 shadow-lg shadow-indigo-200">
-                        🌍
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">20+ Languages</h3>
-                    <p class="text-slate-500 leading-relaxed">Support for global languages including English, Spanish,
-                        French, Chinese, and Korean.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Manga Translator Section -->
-    <section id="ai-translator" class="py-32 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid lg:grid-cols-12 gap-16 items-center">
-                <div class="lg:col-span-6 lg:order-2 reveal">
-                    <div
-                        class="inline-flex items-center space-x-2 bg-purple-50 text-purple-600 px-4 py-1.5 rounded-full text-sm font-semibold mb-8 border border-purple-100">
-                        <span class="relative flex h-2 w-2">
-                            <span
-                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
-                        </span>
-                        <span>AI Manga Translator (macOS)</span>
-                    </div>
-                    <h2 class="text-4xl md:text-6xl font-extrabold leading-[1.1] mb-8 tracking-tight">
-                        Translate Your <br><span class="text-gradient">Manga Collection</span>
-                    </h2>
-                    <p class="text-xl text-slate-500 mb-12 leading-relaxed">
-                        The ultimate macOS tool for manga enthusiasts. Translate local image files, scans, and archives instantly with advanced AI. Supports folders and bulk processing.
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="rc-desc">
+                        A lightweight, macOS-native menu bar utility that eliminates the friction of digging through System Settings. Switch screen resolutions with a single click right from your menu bar. Perfect for designers testing responsiveness, developers debugging multi-monitor setups, and gamers seeking optimal display rates.
                     </p>
-                    <ul class="space-y-4 mb-12">
-                        <li class="flex items-center space-x-3 text-slate-600">
-                            <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                            <span>Supports JPG, PNG, and common image formats</span>
-                        </li>
-                        <li class="flex items-center space-x-3 text-slate-600">
-                            <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                            <span>Perfect for scanned manga and digital downloads</span>
-                        </li>
-                        <li class="flex items-center space-x-3 text-slate-600">
-                            <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                            <span>High-speed translation on Apple Silicon</span>
-                        </li>
-                    </ul>
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-6">
-                        <a href="https://apps.apple.com/us/app/ai-translator-for-manga/id6753212887?mt=12"
-                            class="transform transition-all hover:scale-105 active:scale-95">
-                            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1733011200"
-                                alt="App Store" class="h-14 shadow-2xl rounded-xl">
+
+                    <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-indigo-300 mb-1" data-i18n="rc-f1-t">⚡ 1-Click Menu Bar Control</div>
+                            <div class="text-xs text-slate-400" data-i18n="rc-f1-d">Instant resolution switching with zero clutter and no open windows.</div>
+                        </div>
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-indigo-300 mb-1" data-i18n="rc-f2-t">⭐ Smart Favorites</div>
+                            <div class="text-xs text-slate-400" data-i18n="rc-f2-d">Pin your most-used resolutions for an ultra-fast, streamlined workflow.</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://apps.apple.com/us/app/resolution-changer-2026/id6749854327?mt=12" target="_blank" rel="noopener"
+                            class="inline-flex items-center space-x-2 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50 transition-all active:scale-95">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
+                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                            </svg>
+                            <span data-i18n="btn-view-mac">View on Mac App Store</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 lg:order-1 relative reveal" style="animation-delay: 0.2s;">
-                    <div class="animate-float relative z-10 mx-auto">
-                        <div
-                            class="p-2 bg-white/40 backdrop-blur-3xl rounded-2xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.15)] border border-white/60">
-                            <div class="rounded-xl overflow-hidden border-2 border-slate-900 shadow-inner">
-                                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f7/93/da/f793da0a-2f03-762b-edb9-afe12d33991d/m002.jpg/1286x804bb.jpg" alt="AI Manga Translator Preview" class="w-full">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/10 to-transparent blur-3xl rounded-full">
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/74/1a/7b741a9d-5527-ae17-429b-1a3db1b1f450/_U540d_U79f0_U672a_U8a2d_U5b9a2.png/800x500bb.jpg"
+                            alt="Resolution Changer 2026 Preview"
+                            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Privacy Section -->
-    <section class="py-24 max-w-7xl mx-auto px-6">
-        <div class="bg-indigo-950 rounded-[3rem] p-16 text-white overflow-hidden relative shadow-2xl reveal">
-            <div class="relative z-10 lg:flex items-center justify-between gap-12">
-                <div class="lg:w-3/5">
-                    <span
-                        class="inline-block bg-white/10 text-indigo-200 px-5 py-2 rounded-full text-xs font-bold mb-8 uppercase tracking-widest border border-white/10 backdrop-blur-sm">
-                        Privacy Matters
-                    </span>
-                    <h2 class="text-4xl md:text-5xl font-extrabold mb-10 leading-tight">Your data never leaves <br><span
-                            class="text-indigo-400">your device.</span></h2>
-
-                    <div class="space-y-8">
-                        <div
-                            class="flex items-start bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
-                            <div
-                                class="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400 mr-6 flex-shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7"></path>
-                                </svg>
+        <!-- App 2: Image Viewer - ViewX4 -->
+        <section id="viewx4" class="glass-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ff/09/e4/ff09e427-f17b-7e74-d23e-92bc82153290/Viewx4-0-0-85-220-0-6-0-2x.png/512x512bb.png"
+                            alt="ViewX4 Icon"
+                            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-cyan-900/30 border border-white/10 flex-shrink-0">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Image Viewer - ViewX4</h2>
+                                <span class="badge bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">macOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
                             </div>
-                            <div>
-                                <h4 class="font-bold text-xl mb-2">Zero Tracking</h4>
-                                <p class="text-indigo-100/70">We don't collect browsing history or personal information.
-                                    Your reading habits are yours alone.</p>
-                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="viewx4-subtitle">Borderless transparent image viewer with 4× AI super-resolution</p>
                         </div>
+                    </div>
 
-                        <div
-                            class="flex items-start bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
-                            <div
-                                class="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center text-emerald-400 mr-6 flex-shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M5 13l4 4L19 7"></path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-xl mb-2">On-Device Processing</h4>
-                                <p class="text-indigo-100/70">All AI analysis happens locally using Apple's Neural
-                                    Engine. No images are ever uploaded.</p>
-                            </div>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="viewx4-desc">
+                        Lightning-fast, distraction-free viewing. No title bars, no clutter—just pure, borderless edge-to-edge viewing where images float cleanly on your screen. Features 4× AI Super-Resolution powered by the Apple Silicon Neural Engine to upscale low-res illustrations, manga, and photos without blurriness.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-cyan-300 mb-1" data-i18n="viewx4-f1-t">🔍 4× AI Super-Resolution</div>
+                            <div class="text-xs text-slate-400" data-i18n="viewx4-f1-d">Upscale images up to 4× locally using Neural Engine with zero limits.</div>
                         </div>
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-cyan-300 mb-1" data-i18n="viewx4-f2-t">✨ True Borderless Canvas</div>
+                            <div class="text-xs text-slate-400" data-i18n="viewx4-f2-d">Transparent background and fluid keyboard/mouse wheel navigation.</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://apps.apple.com/us/app/image-viewer-viewx4/id6749888783?mt=12" target="_blank" rel="noopener"
+                            class="inline-flex items-center space-x-2 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-cyan-600/30 hover:shadow-cyan-600/50 transition-all active:scale-95">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
+                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                            </svg>
+                            <span data-i18n="btn-view-mac">View on Mac App Store</span>
+                        </a>
                     </div>
                 </div>
 
-                <div class="lg:w-2/5 flex justify-center mt-20 lg:mt-0">
-                    <div
-                        class="w-64 h-64 bg-white/5 rounded-[4rem] flex items-center justify-center text-8xl shadow-2xl shadow-black/20 border border-white/10 backdrop-blur-md relative overflow-hidden group">
-                        <div class="absolute inset-0 bg-indigo-600/20 group-hover:bg-indigo-600/40 transition-colors">
-                        </div>
-                        <span class="relative z-10 group-hover:scale-110 transition-transform">🛡️</span>
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9a/8a/0d/9a8a0d95-fe79-062c-0a75-b850da7dd987/viewx4412.jpg/800x500bb.jpg"
+                            alt="ViewX4 Preview"
+                            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
                     </div>
                 </div>
             </div>
-            <!-- Background effects -->
-            <div class="absolute -top-40 -right-40 w-96 h-96 bg-indigo-600 rounded-full filter blur-[120px] opacity-30">
+        </section>
+
+        <!-- App 3: AI Manga Translator -->
+        <section id="ai-manga-translator" class="glass-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/32/bd/05/32bd058a-c731-d806-5073-50ab2db28226/TransIcon-0-0-85-220-0-6-0-2x-sRGB.png/512x512bb.png"
+                            alt="AI Manga Translator Icon"
+                            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-violet-900/30 border border-white/10 flex-shrink-0">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">AI Manga Translator</h2>
+                                <span class="badge bg-violet-500/20 text-violet-300 border border-violet-500/30">macOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="amt-subtitle">Local AI manga image translator for Mac</p>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="amt-desc">
+                        Enjoy Japanese manga in your own language right on your Mac. Using advanced on-device AI running locally on the Apple Silicon Neural Engine, speech bubbles are instantly detected and translated into English, Spanish, French, German, and more—while completely preserving the original artwork.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-violet-300 mb-1" data-i18n="amt-f1-t">🔒 100% Local & Private</div>
+                            <div class="text-xs text-slate-400" data-i18n="amt-f1-d">All translation runs on-device. No data collection, no cloud uploads.</div>
+                        </div>
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-violet-300 mb-1" data-i18n="amt-f2-t">🎨 Preserves Original Art</div>
+                            <div class="text-xs text-slate-400" data-i18n="amt-f2-d">Only text in speech bubbles is replaced; the original art remains untouched.</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://apps.apple.com/us/app/ai-manga-translator/id6753212887?mt=12" target="_blank" rel="noopener"
+                            class="inline-flex items-center space-x-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-violet-600/30 hover:shadow-violet-600/50 transition-all active:scale-95">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
+                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                            </svg>
+                            <span data-i18n="btn-view-mac">View on Mac App Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bf/0c/d4/bf0cd46b-2962-9b6d-871a-a80676ba7174/026-02-15_19.45.28.jpg/800x500bb.jpg"
+                            alt="AI Manga Translator Preview"
+                            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
+                    </div>
+                </div>
             </div>
-            <div
-                class="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-400 rounded-full filter blur-[120px] opacity-20">
+        </section>
+
+        <!-- App 4: Manga Reader: AI Translator (iOS / iPadOS) -->
+        <section id="manga-reader" class="glass-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/de/5f/4d/de5f4d6c-bf43-8a41-ff25-7e4d532ae9e8/manga-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg"
+                            alt="Manga Reader: AI Translator Icon"
+                            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-rose-900/30 border border-white/10 flex-shrink-0">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Manga Reader: AI Translator</h2>
+                                <span class="badge bg-rose-500/20 text-rose-300 border border-rose-500/30">iOS / iPadOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="mr-subtitle">Read any Japanese manga site instantly in your language</p>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="mr-desc">
+                        Read online manga websites, local files (ZIP, RAR, images), and cloud storage with seamless one-tap AI translation. Features side-by-side dialogue comparison, AI nuances explanations, story guides, and vocabulary building to help you learn Japanese naturally through manga.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-rose-300 mb-1" data-i18n="mr-f1-t">🌐 20+ Languages Supported</div>
+                            <div class="text-xs text-slate-400" data-i18n="mr-f1-d">English, Spanish, French, German, Chinese, Korean, and many more.</div>
+                        </div>
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-rose-300 mb-1" data-i18n="mr-f2-t">📖 Learn While Reading</div>
+                            <div class="text-xs text-slate-400" data-i18n="mr-f2-d">Side-by-side dialogue comparison, vocabulary list, and AI nuance guides.</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://apps.apple.com/us/app/manga-reader-ai-translator/id6755601184" target="_blank" rel="noopener"
+                            class="inline-flex items-center space-x-2 bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-rose-600/30 hover:shadow-rose-600/50 transition-all active:scale-95">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
+                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                            </svg>
+                            <span data-i18n="btn-view-ios">View on App Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 max-w-xs group">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/04/bb/1d04bbf5-c02f-1436-7b32-726ec2ff6a83/_U30b9_U30e9_U30a4_U30b9EN1.jpg/320x480bb.jpg"
+                            alt="Manga Reader Preview"
+                            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- App 5: eBook Comic Screenshot Crop -->
+        <section id="screenshot-crop" class="glass-card rounded-3xl p-6 sm:p-10 scroll-mt-24">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/35/f3/f4/35f3f444-28cb-c4ef-8b13-aaf8e3ea52b9/crop-0-0-85-220-0-6-0-2x.png/512x512bb.png"
+                            alt="eBook Comic Screenshot Crop Icon"
+                            class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl shadow-xl shadow-amber-900/30 border border-white/10 flex-shrink-0">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">eBook Comic Screenshot Crop</h2>
+                                <span class="badge bg-amber-500/20 text-amber-300 border border-amber-500/30">macOS</span>
+                                <span class="badge bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" data-i18n="tag-free">Free</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400" data-i18n="crop-subtitle">Batch crop large numbers of screenshots with precision and speed</p>
+                        </div>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="crop-desc">
+                        Free yourself from tedious, repetitive manual image cropping. A macOS utility app purpose-built to batch-crop large numbers of screenshots at identical size and position in seconds. Fully supports JPG, JPEG, PNG, and WebP.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-amber-300 mb-1" data-i18n="crop-f1-t">⚡ High-Speed Batch Cropping</div>
+                            <div class="text-xs text-slate-400" data-i18n="crop-f1-d">Process dozens of screenshots at once with fixed dimension presets.</div>
+                        </div>
+                        <div class="glass-panel p-3.5 rounded-xl">
+                            <div class="text-xs font-semibold text-amber-300 mb-1" data-i18n="crop-f2-t">📁 Wide Format Support</div>
+                            <div class="text-xs text-slate-400" data-i18n="crop-f2-d">Seamlessly input and export JPG, PNG, and WebP formats.</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://apps.apple.com/us/app/ebook-comic-screenshot-crop/id6756086719?mt=12" target="_blank" rel="noopener"
+                            class="inline-flex items-center space-x-2 bg-gradient-to-r from-amber-600 to-indigo-600 hover:from-amber-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-amber-600/30 hover:shadow-amber-600/50 transition-all active:scale-95">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 170 170">
+                                <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.67-7.81-11.96-14.34-5.78-8.8-10.42-18.77-13.92-29.93-3.5-11.16-5.26-21.84-5.26-32.04 0-14.42 3.65-26.65 10.95-36.68 7.3-10.04 16.5-15.17 27.61-15.39 4.36 0 9.38 1.15 15.06 3.44 5.68 2.29 9.3 3.49 10.87 3.6 2.01-.22 5.92-1.48 11.72-3.77 5.8-2.29 10.74-3.32 14.82-3.1 11.39.54 20.89 4.67 28.5 12.39-9.92 6.01-14.77 14.37-14.56 25.07.22 8.35 3.39 15.34 9.53 20.97 6.14 5.63 13.53 8.85 22.18 9.66-2.24 6.78-5.01 13.56-8.34 20.34zM119.22 31.84c0-6.88 2.45-13.43 7.35-19.64 4.9-6.21 11.02-10.59 18.36-13.14-.33 1.85-.73 3.82-1.2 5.91-.98 4.35-2.73 8.71-5.26 13.08-2.53 4.36-5.69 7.82-9.48 10.37-3.79 2.55-7.68 4.09-11.68 4.62-.22-.43-.33-1.16-.33-2.2z"/>
+                            </svg>
+                            <span data-i18n="btn-view-mac">View on Mac App Store</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/60 group">
+                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f0/f1/e5/f0f1e584-f5c8-43e3-5209-13ee2d396e4e/MRclop.png/800x500bb.jpg"
+                            alt="eBook Comic Screenshot Crop Preview"
+                            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-16 px-6">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+    <footer class="border-t border-white/10 py-12 px-6 bg-slate-950/60 text-slate-400 text-xs">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex items-center space-x-3">
-                <div class="flex -space-x-3">
-                    <img src="bb.jpg" alt="Icon" class="w-10 h-10 rounded-xl border-2 border-white shadow-sm relative z-10">
-                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/bb/03/a3bb0383-3f2b-be3b-1d78-8eb74ce66e05/TransIcon-0-0-85-220-0-6-0-2x-sRGB.png/512x512bb.png" alt="Icon" class="w-10 h-10 rounded-xl border-2 border-white shadow-sm relative z-0">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold text-xs">
+                    M
                 </div>
-                <span class="text-xl font-bold ml-2">Manga Translation Series</span>
+                <span class="font-bold text-slate-200">Hirotoshi MAKINO</span>
+                <span class="text-slate-500">|</span>
+                <span>macOS & iOS Apps</span>
             </div>
-            <div class="text-slate-400 text-sm">
-                &copy; 2025 Hirotoshi MAKINO. All rights reserved. Built for Privacy.
+
+            <div class="text-center md:text-right text-slate-500">
+                &copy; <span id="year">2026</span> Hirotoshi MAKINO. All rights reserved.
             </div>
-            <div class="flex space-x-6 text-sm font-medium text-slate-600">
-                <a href="#" class="hover:text-indigo-600 transition-colors">Support</a>
-                <a href="#" class="hover:text-indigo-600 transition-colors">Privacy Policy</a>
+
+            <div class="flex items-center space-x-6">
+                <a href="https://apps.apple.com/developer/hirotoshi-makino/id1720846610" target="_blank" rel="noopener" class="hover:text-white transition-colors">Developer Profile</a>
+                <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Standard EULA</a>
             </div>
         </div>
     </footer>
 
+    <!-- Multilingual Script -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const translations = {
+            en: {
+                "hero-badge": "Native Apps for macOS & iOS",
+                "hero-desc": "Lightweight, distraction-free native utilities and AI-powered reading tools designed to elevate your everyday workflow.",
+                "badge-privacy": "100% Privacy Focused",
+                "badge-apple": "Apple Silicon Optimized",
+                "badge-free": "Free to Download",
+                "tag-free": "Free",
+                "btn-view-mac": "View on Mac App Store",
+                "btn-view-ios": "View on App Store",
+
+                "rc-subtitle": "Menu bar utility to switch screen resolutions instantly",
+                "rc-desc": "A lightweight, macOS-native menu bar utility that eliminates the friction of digging through System Settings. Switch screen resolutions with a single click right from your menu bar. Perfect for designers testing responsiveness, developers debugging multi-monitor setups, and gamers seeking optimal display rates.",
+                "rc-f1-t": "⚡ 1-Click Menu Bar Control",
+                "rc-f1-d": "Instant resolution switching with zero clutter and no open windows.",
+                "rc-f2-t": "⭐ Smart Favorites",
+                "rc-f2-d": "Pin your most-used resolutions for an ultra-fast, streamlined workflow.",
+
+                "viewx4-subtitle": "Borderless transparent image viewer with 4× AI super-resolution",
+                "viewx4-desc": "Lightning-fast, distraction-free viewing. No title bars, no clutter—just pure, borderless edge-to-edge viewing where images float cleanly on your screen. Features 4× AI Super-Resolution powered by the Apple Silicon Neural Engine to upscale low-res illustrations, manga, and photos without blurriness.",
+                "viewx4-f1-t": "🔍 4× AI Super-Resolution",
+                "viewx4-f1-d": "Upscale images up to 4× locally using Neural Engine with zero limits.",
+                "viewx4-f2-t": "✨ True Borderless Canvas",
+                "viewx4-f2-d": "Transparent background and fluid keyboard/mouse wheel navigation.",
+
+                "amt-subtitle": "Local AI manga image translator for Mac",
+                "amt-desc": "Enjoy Japanese manga in your own language right on your Mac. Using advanced on-device AI running locally on the Apple Silicon Neural Engine, speech bubbles are instantly detected and translated into English, Spanish, French, German, and more—while completely preserving the original artwork.",
+                "amt-f1-t": "🔒 100% Local & Private",
+                "amt-f1-d": "All translation runs on-device. No data collection, no cloud uploads.",
+                "amt-f2-t": "🎨 Preserves Original Art",
+                "amt-f2-d": "Only text in speech bubbles is replaced; the original art remains untouched.",
+
+                "mr-subtitle": "Read any Japanese manga site instantly in your language",
+                "mr-desc": "Read online manga websites, local files (ZIP, RAR, images), and cloud storage with seamless one-tap AI translation. Features side-by-side dialogue comparison, AI nuances explanations, story guides, and vocabulary building to help you learn Japanese naturally through manga.",
+                "mr-f1-t": "🌐 20+ Languages Supported",
+                "mr-f1-d": "English, Spanish, French, German, Chinese, Korean, and many more.",
+                "mr-f2-t": "📖 Learn While Reading",
+                "mr-f2-d": "Side-by-side dialogue comparison, vocabulary list, and AI nuance guides.",
+
+                "crop-subtitle": "Batch crop large numbers of screenshots with precision and speed",
+                "crop-desc": "Free yourself from tedious, repetitive manual image cropping. A macOS utility app purpose-built to batch-crop large numbers of screenshots at identical size and position in seconds. Fully supports JPG, JPEG, PNG, and WebP.",
+                "crop-f1-t": "⚡ High-Speed Batch Cropping",
+                "crop-f1-d": "Process dozens of screenshots at once with fixed dimension presets.",
+                "crop-f2-t": "📁 Wide Format Support",
+                "crop-f2-d": "Seamlessly input and export JPG, PNG, and WebP formats."
+            },
+            ja: {
+                "hero-badge": "macOS & iOS 向けネイティブアプリ",
+                "hero-desc": "日々のワークフローを快適にする、高速・高機能で洗練されたmacOS / iOSユーティリティ＆AIツール。",
+                "badge-privacy": "安心のプライバシー設計",
+                "badge-apple": "Apple Silicon 最適化",
+                "badge-free": "無料ダウンロード",
+                "tag-free": "無料",
+                "btn-view-mac": "Mac App Store で見る",
+                "btn-view-ios": "App Store で見る",
+
+                "rc-subtitle": "画面解像度をメニューバーから瞬時に切り替え",
+                "rc-desc": "システム設定を開く面倒な手間を解消する、macOSネイティブのメニューバーユーティリティ。メニューバーの1クリックだけで希望の解像度へ即座に切り替えられます。レイアウトテストを行うデザイナーやマルチモニター開発者、ゲーマーに最適です。",
+                "rc-f1-t": "⚡ 1クリック操作",
+                "rc-f1-d": "余計なウィンドウを開かず、メニューバーから直接スムーズに切り替え。",
+                "rc-f2-t": "⭐ お気に入り機能",
+                "rc-f2-d": "よく使う解像度を登録して、さらに素早くアクセス可能。",
+
+                "viewx4-subtitle": "透過背景・邪魔のない爆速画像ビューアー＆4倍AI超解像",
+                "viewx4-desc": "タイトルバーも装飾もない、究極のボーダーレス・エッジ・トゥ・エッジ視聴体験。Apple SiliconのNeural Engineに最適化された4倍AI超解像技術により、低解像度の写真・マンガ・イラストをぼやけることなくクッキリ鮮明に拡大表示できます。",
+                "viewx4-f1-t": "🔍 4倍 AI超解像（制限なし）",
+                "viewx4-f1-d": "端末内のNeural Engineで高速拡大処理。回数制限なく完全無料で利用可能。",
+                "viewx4-f2-t": "✨ 純粋なボーダーレス表示",
+                "viewx4-f2-d": "透過背景と直感的なキーボード・マウスホイール操作でコンテンツに没入。",
+
+                "amt-subtitle": "Macで使えるローカルAIマンガ翻訳アプリ",
+                "amt-desc": "読めない日本語マンガの画像やスキャンファイルを、Mac上でお好みの言語に瞬時翻訳。Apple SiliconのNeural Engineを活用したローカルAIにより、原画のクオリティを一切崩さずフキダシ内のテキストだけを自然に翻訳します。",
+                "amt-f1-t": "🔒 100% ローカル＆プライベート",
+                "amt-f1-d": "すべての処理が端末内で完結。外部サーバーへの画像送信は一切ありません。",
+                "amt-f2-t": "🎨 アートワークをそのまま保持",
+                "amt-f2-d": "フキダシ部分のみを自然に差し替え、原作の魅力をそのまま楽しめます。",
+
+                "mr-subtitle": "日本の漫画サイトを瞬時にお好みの言語で閲覧",
+                "mr-desc": "ウェブサイトやローカルの画像ファイル（ZIP/RAR/フォルダ）をワンタップで翻訳。原文と翻訳の対比表示やAIによるニュアンス解説、ストーリーまとめ、単語帳機能を搭載し、マンガを楽しみながら自然に外国語を学べる画期的なリーダーアプリです。",
+                "mr-f1-t": "🌐 20以上の言語に対応",
+                "mr-f1-d": "英語、スペイン語、フランス語、ドイツ語、中国語、韓国語などに瞬時翻訳。",
+                "mr-f2-t": "📖 マンガを読みながら学べる",
+                "mr-f2-d": "対訳の並列表示、ニュアンス解説、単語帳への保存機能で理解が深まる。",
+
+                "crop-subtitle": "大量のスクリーンショットを指定位置・サイズで一括切り抜き",
+                "crop-desc": "画像を1枚ずつ手作業で切り抜く面倒な作業から解放されます。電子書籍やコミックなどの大量のスクリーンショットを、指定したサイズ・位置で超高速に一括クロップできるmacOS特化の時短ユーティリティです。JPG, PNG, WebP対応。",
+                "crop-f1-t": "⚡ 爆速の一括切り抜き",
+                "crop-f1-d": "同じサイズ・位置のトリミングを大量の画像に対して瞬時に処理。",
+                "crop-f2-t": "📁 主要フォーマットに対応",
+                "crop-f2-d": "JPG, JPEG, PNG, WebPの入力と書き出しに完全対応。"
+            }
+        };
+
+        function setLanguage(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.textContent = t[key];
+                }
+            });
+
+            const btnEn = document.getElementById('btn-en');
+            const btnJa = document.getElementById('btn-ja');
+
+            if (lang === 'ja') {
+                btnJa.className = "px-2.5 py-1 rounded-full font-semibold transition-all bg-indigo-600 text-white shadow-sm";
+                btnEn.className = "px-2.5 py-1 rounded-full font-semibold text-slate-400 hover:text-white transition-all";
+                document.documentElement.lang = 'ja';
+            } else {
+                btnEn.className = "px-2.5 py-1 rounded-full font-semibold transition-all bg-indigo-600 text-white shadow-sm";
+                btnJa.className = "px-2.5 py-1 rounded-full font-semibold text-slate-400 hover:text-white transition-all";
+                document.documentElement.lang = 'en';
+            }
+
+            try {
+                localStorage.setItem('preferred_lang', lang);
+            } catch (e) {}
+        }
+
+        // Auto-detect browser language
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('preferred_lang');
+            if (saved && (saved === 'ja' || saved === 'en')) {
+                setLanguage(saved);
+            } else if (navigator.language && navigator.language.startsWith('ja')) {
+                setLanguage('ja');
+            }
+        });
+    </script>
 </body>
 
 </html>
