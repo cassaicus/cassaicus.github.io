@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Manga Reader: Web Translator | cassaicus.github.io</title>
+  <meta name="description"
+    content="Privacy Policy for Manga Reader: Web Translator app for Apple devices. On-device and cloud translation, cloud image re-read, AI explanations, plan Q&amp;A, support inquiries, data sharing, and retention.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="header-inner">
+      <nav class="header-nav">
+        <a href="../index.html" class="header-back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Apps Showcase
+        </a>
+        <span style="opacity: 0.5;">|</span>
+        <a href="../support/index.html" class="header-back-link">Support Page</a>
+      </nav>
+      <h1 class="page-title">Privacy Policy</h1>
+      <p class="page-subtitle">Manga Reader: Web Translator for Apple devices</p>
+    </div>
+  </header>
+
+  <!-- Main Content Card -->
+  <main class="content-wrapper">
+    <div class="policy-card">
+
+      <!-- English Section -->
+      <article class="lang-block">
+        <div class="lang-header">
+          <span class="lang-tag">English</span>
+          <h2>Privacy Policy for Manga Reader: Web Translator</h2>
+        </div>
+
+        <div class="intro-box">
+          This Privacy Policy applies to the <span class="highlight-pill">Manga Reader: Web Translator</span> application
+          (the “Application”) for Apple devices, provided by the Service Provider as a Paid or Free service. The
+          Application is provided <strong>“AS IS.”</strong>
+        </div>
+
+        <p>Last updated: November 27, 2026</p>
+
+        <section class="policy-section">
+          <h3>Information Collection and Use</h3>
+          <p>The Application supports on-device and cloud-based translation and AI features:</p>
+          <ul class="policy-list">
+            <li><strong>On-device translation and Apple Intelligence:</strong> text is translated locally using Apple’s Translation framework. On supported devices, optional speech-bubble image re-reading and simple dialogue explanations can also run locally using Apple Intelligence (Foundation Models). These on-device operations do not send dialogue text, images, or a device identifier to the Service Provider’s servers or Google’s AI service.</li>
+            <li><strong>Cloud translation:</strong> this feature uses the server-based text translation service described below, including when cloud automatic translation is enabled.</li>
+            <li><strong>Cloud Image Re-read:</strong> when you manually choose to re-read a specific speech bubble with cloud AI, only the cropped image of that speech bubble is sent to the server-based AI service described below.</li>
+            <li>The Service Provider does not use advertising identifiers or embed third-party tracking tools in the Application. Websites opened in the in-app browser may use their own cookies and tracking technologies, subject to their own privacy policies.</li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h3>Cloud Translation</h3>
+          <p>When you use cloud translation, the Application sends the following data to the Service Provider’s server:</p>
+          <ul class="policy-list">
+            <li><strong>Text to be translated:</strong> dialogue text or bookmark titles, used to provide translations.</li>
+            <li><strong>An app-generated identifier (UUID):</strong> generated and stored by the Application to distinguish requests for usage management and abuse prevention. It does not contain your name or Apple ID, but can link requests made with the same identifier.</li>
+            <li><strong>Source and target languages:</strong> used to select the translation languages.</li>
+            <li><strong>Purchase status and request type:</strong> used for service operation and to distinguish requests such as bookmark-title translation. The request type is a category, not the page URL.</li>
+          </ul>
+          <p>The text is sent from the Service Provider’s server to Google’s Gemini through Google Cloud (Vertex AI) for translation. Standard cloud translation sends extracted text only; source images and entire book files are not uploaded for standard cloud translation. Images are transmitted only when you explicitly use the Cloud Image Re-read feature described below.</p>
+          <p>When cloud automatic translation is enabled, extracted text is sent automatically as pages are displayed or processed in advance. You do not need to press the translation button for every page. Cloud automatic translation does not send images.</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Cloud Image Re-read</h3>
+          <p>When you manually trigger Cloud Image Re-read on a specific speech bubble (for example, from the dialogue comparison screen to improve OCR accuracy), the Application sends the following data to the Service Provider’s server:</p>
+          <ul class="policy-list">
+            <li><strong>Cropped speech-bubble image:</strong> a JPEG-encoded image containing only the selected speech bubble (padded and downscaled on your device if needed, up to 2&nbsp;MB). Full pages and entire book files are not uploaded.</li>
+            <li><strong>An app-generated identifier (UUID):</strong> the same app-generated identifier used for cloud translation, for usage management and abuse prevention.</li>
+            <li><strong>Source and target languages:</strong> used to optimize text reading and select the translation language.</li>
+            <li><strong>Purchase status:</strong> used for service operation.</li>
+          </ul>
+          <p>The cropped image and language instructions are sent from the Service Provider’s server to Google’s Gemini through Google Cloud (Vertex AI) to recognize and translate the dialogue text. Cloud Image Re-read never runs automatically in the background; it runs only when you explicitly request it.</p>
+          <p>Before your first use, the Application displays a consent sheet with a preview of the cropped speech-bubble image to be sent. By default, a confirmation sheet showing the cropped image preview is also displayed before subsequent sends, and you can adjust this behavior in Settings.</p>
+          <p>The Service Provider’s server discards the image after processing and does not store the image or write image data, extracted text, or translated text to server logs. Google’s processing and any operational retention are governed by the applicable Google Cloud terms described below.</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>AI Explanations</h3>
+          <p><strong>Dialogue explanations (Cloud):</strong> when you use cloud dialogue explanations, the Application sends the original text, translated text, language and instructor settings, and the app-generated identifier to the Service Provider’s server. Text and settings needed to generate the explanation are sent to Google’s Gemini.</p>
+          <p><strong>Dialogue explanations (On-device Apple Intelligence):</strong> on supported devices, simple dialogue explanations can be generated locally using Apple Intelligence without sending dialogue text or identifiers to the Service Provider’s server or Google’s AI service.</p>
+          <p><strong>Story explanations:</strong> the Application sends the page URL, page title or manually entered work title, target language, identifier, and purchase status to the Service Provider’s server. The URL, title, and information needed to generate the explanation are sent to Google’s Gemini. This feature may also use Google Search to obtain supporting information. Images are not sent for story explanations. On iOS and iPadOS, the identifier used for this feature is Apple’s identifier for vendor (IDFV), which is different from the app-generated translation identifier. On macOS, this feature currently sends a fixed placeholder instead of a device-specific identifier.</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Plan &amp; Feature AI Q&amp;A</h3>
+          <p>In the plan screen and Settings, you can optionally ask questions about subscription plans, usage limits, and application features. When you submit a question, the Application sends the following data to the Service Provider’s server:</p>
+          <ul class="policy-list">
+            <li><strong>Your question text</strong> (up to 200 characters).</li>
+            <li><strong>Display language setting:</strong> used to generate the answer in your language.</li>
+            <li><strong>An app-generated identifier (UUID) and purchase status:</strong> used for service operation and abuse prevention.</li>
+          </ul>
+          <p>Your question is sent from the Service Provider’s server to Google’s Gemini through Google Cloud (Vertex AI) to generate an answer. Submitted questions, generated answers, language settings, purchase status, and the app-generated identifier are recorded in server logs and forwarded to Google Apps Script (such as a spreadsheet) to review common questions and improve the service. Please do not include personal or sensitive information in your questions.</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Support Inquiries and Ad Reports</h3>
+          <p>When you submit an inquiry through the Application, your email address, inquiry category, message, app name, and any optional target URL are sent to the Service Provider’s server to respond to the inquiry and investigate issues. If you enable <strong>Send Anonymously</strong>, the Application sends a fixed Service Provider placeholder address instead of your personal email address (replies and status updates cannot be provided for anonymous inquiries). If you enable device-information attachment, the submission also includes device type, OS name and version, app version and build, locale, and purchase status.</p>
+          <p>When you report an ad or a website for ad-blocking support, the reported URL and report time are sent to the Service Provider’s server for investigation and filter maintenance (the server also uses the connection IP address for rate limiting and operational logs).</p>
+          <p>These submissions are processed using Google Cloud and, where configured, forwarded to Google Apps Script. Inquiry contents and ad-report information are recorded in server logs.</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Location Information</h3>
+          <p>
+            The Application does not collect precise location information from your device.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Local Files and Content</h3>
+          <p>
+            The Application may access user-selected images, archives, and folders for reading and translation.
+            These files are processed on your device. When you use standard cloud translation, only dialogue text
+            extracted from the content is transmitted as described above; source images and files are not uploaded.
+            Only when you explicitly use <strong>Cloud Image Re-read</strong> on a specific speech bubble is the
+            cropped image of that speech bubble transmitted as described under “Cloud Image Re-read.” Full pages and
+            entire book files are never uploaded.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Privacy and Security</h3>
+          <p>On-device translation and on-device Apple Intelligence features process text and images locally. Cloud translation, Cloud Image Re-read, cloud AI explanations, and Plan &amp; Feature AI Q&amp;A send the information described above to the Service Provider’s server and use Google’s Gemini to process the relevant text or cropped speech-bubble image. The Service Provider does not sell personal information or use translation, image, or explanation content for advertising purposes.</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Third-Party Services</h3>
+          <p>On-device translation uses Apple’s Translation framework, and optional on-device speech-bubble re-reading and simple dialogue explanations on supported devices use Apple Intelligence (Foundation Models). Cloud translation, Cloud Image Re-read, cloud AI explanations, and Plan &amp; Feature AI Q&amp;A use Google’s Gemini through Google Cloud (Vertex AI). The Service Provider does not use submitted translation, image, explanation, or Q&amp;A content to train AI models. Google states that it does not use customer data to train or fine-tune AI models without the customer’s prior permission or instruction.</p>
+          <p>Restrictions on model training do not mean that data is never retained or processed for service operation. Google may retain or process data for abuse monitoring, caching, or search-grounded responses under the applicable terms and settings. Story explanations may use Google Search grounding.</p>
+          <ul class="policy-list">
+            <li><a href="https://www.apple.com/legal/privacy/data/en/translation/" target="_blank" rel="noopener noreferrer">Apple Translation &amp; Privacy</a></li>
+            <li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance" target="_blank" rel="noopener noreferrer">Google Cloud generative AI data governance</a></li>
+            <li><a href="https://cloud.google.com/terms/cloud-privacy-notice" target="_blank" rel="noopener noreferrer">Google Cloud Privacy Notice</a></li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h3>Data Retention Policy</h3>
+          <p><strong>Translation, image re-read, and explanation content:</strong> content is processed to provide the requested results. Translations, re-read text results, explanations, and caches may be stored locally on your device. For Cloud Image Re-read, the Service Provider’s server discards the cropped image after processing and does not store images or write image data, recognized text, or translated text to server logs. Server logs and Google’s data handling described below are separate from local storage; this policy does not promise zero retention.</p>
+          <p><strong>Server logs:</strong> the Service Provider’s server records operational information such as identifiers, language settings, purchase status, request types, text counts, processing times, and errors, as well as image MIME type and byte size for Cloud Image Re-read (without image data or dialogue text). Cloud translation server logs may include request payloads for troubleshooting and duplicate-request diagnostics; story-explanation logs can include work titles and, for some errors, URLs; and Plan &amp; Feature AI Q&amp;A logs include submitted questions and generated answers. Logs are used for service operation, troubleshooting, and abuse prevention. Hosting infrastructure may also record connection information such as IP addresses and request times.</p>
+          <p><strong>Plan Q&amp;A, inquiries, and reports:</strong> Plan &amp; Feature AI Q&amp;A questions and answers, inquiry submissions (including email addresses when provided and messages), and ad-report URLs and times are recorded in server logs and may be retained in the systems (such as Google Apps Script / spreadsheets) used to handle and review them.</p>
+          <p>Retention varies by the storage system and its configured retention and deletion settings; no single retention period is promised here. Google’s processing and retention are governed by the applicable service terms and settings. Contact the Service Provider for information about retained data or to request deletion; available action depends on the data and system concerned.</p>
+          <p>Where supported, you can remove local data using the Application’s deletion or cache-clearing features. Uninstalling the Application may not remove all local files, exported files, or backups, particularly on macOS. Removing local data does not delete server logs or submissions already sent.</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Children’s Privacy</h3>
+          <p>
+            The Application does not knowingly collect personal information from children under the age of 13.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Changes to This Privacy Policy</h3>
+          <p>
+            This Privacy Policy may be updated as the Application or its data handling practices change.
+            Updates will be posted on this page with a revised date.
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Your Choices</h3>
+          <p>If you do not want text or cropped speech-bubble images sent to the Service Provider’s server or Google’s AI service, use on-device translation (and, on supported devices, on-device Apple Intelligence features), disable cloud automatic translation, and do not use cloud translation, cloud title translation, Cloud Image Re-read, cloud dialogue explanations, story explanations, or Plan &amp; Feature AI Q&amp;A. For Cloud Image Re-read, you can also keep image preview confirmation enabled in Settings so you can review each cropped speech bubble before sending. Inquiries and ad reports send information separately when you submit them, and inquiries can be submitted anonymously without entering your email address. Websites you visit in the in-app browser also receive the requests needed to display their content.</p>
+          <p>Simply using the Application or reading content does not constitute consent to sharing data with a third-party AI service.</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>Contact Us</h3>
+          <p>If you have any questions regarding privacy while using the Application, please contact the Service
+            Provider at:</p>
+          <div class="contact-card">
+            <span style="font-size: 1.3rem;">📧</span>
+            <div>
+              <div style="font-size: 0.8rem; color: #64748b; font-weight: 600; text-transform: uppercase;">Email Contact
+              </div>
+              <a href="mailto:hi@cassaicus.com">hi@cassaicus.com</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Language Divider -->
+      <div class="lang-divider">
+        <span class="lang-divider-badge">Japanese / 日本語</span>
+      </div>
+
+      <!-- Japanese Section -->
+      <article class="lang-block" lang="ja">
+        <div class="lang-header">
+          <span class="lang-tag">日本語</span>
+          <h2>プライバシーポリシー（Manga Reader: Web Translator）</h2>
+        </div>
+
+        <div class="intro-box">
+          このプライバシーポリシーは、サービス提供者が有料または無料サービスとして提供する、Appleデバイス向け <span class="highlight-pill">Manga Reader: Web
+            Translator</span> アプリケーション（以下「本アプリケーション」）に適用されます。本アプリケーションは「現状のまま（AS IS）」提供されます。
+        </div>
+
+        <p>最終更新日：2026年11月27日</p>
+
+        <section class="policy-section">
+          <h3>情報の収集と利用</h3>
+          <p>本アプリケーションは、オンデバイスおよびクラウドベースの翻訳・AI機能に対応しています。</p>
+          <ul class="policy-list">
+            <li><strong>オンデバイス翻訳・Apple Intelligence：</strong>Appleの翻訳フレームワークを利用して端末内でテキストを翻訳します。また、対応端末では、吹き出し画像の再読み取りやシンプルなセリフ解説をApple Intelligence（Foundation Models）を用いて端末内で処理することもできます。これらのオンデバイス処理では、セリフのテキスト、画像、デバイス識別子をサービス提供者のサーバーやGoogleのAIサービスに送信しません。</li>
+            <li><strong>クラウド翻訳：</strong>以下に説明するサーバーを利用したテキスト翻訳サービスです。クラウドでの自動翻訳を有効にした場合も、このサービスを使用します。</li>
+            <li><strong>クラウド画像再読み取り：</strong>ユーザーが特定の吹き出しに対して手動でクラウドAIによる再読み取りを実行した場合に限り、その吹き出しの切り抜き画像のみを以下に説明するサーバーベースのAIサービスに送信します。</li>
+            <li>サービス提供者は、本アプリケーションで広告識別子を使用せず、第三者の追跡ツールを組み込みません。アプリ内ブラウザで開くウェブサイトは、各サイトのプライバシーポリシーに基づき、独自のCookieや追跡技術を使用する場合があります。</li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h3>クラウド翻訳</h3>
+          <p>クラウド翻訳を利用する際、本アプリケーションは以下のデータをサービス提供者のサーバーに送信します。</p>
+          <ul class="policy-list">
+            <li><strong>翻訳対象のテキスト：</strong>セリフやブックマークのタイトルなど、翻訳の提供に使用するテキストです。</li>
+            <li><strong>アプリが生成する識別子（UUID）：</strong>利用管理や不正利用防止のため、本アプリケーションが生成・保存し、リクエストを区別するために使用します。氏名やApple IDは含みませんが、同じ識別子によるリクエストを関連付けることができます。</li>
+            <li><strong>翻訳元・翻訳先の言語：</strong>翻訳する言語の指定に使用します。</li>
+            <li><strong>購入状況と処理の種類：</strong>サービスの運用や、ブックマークのタイトル翻訳などの処理の区別に使用します。処理の種類は区分情報であり、ページURLではありません。</li>
+          </ul>
+          <p>翻訳対象のテキストは、サービス提供者のサーバーからGoogle Cloud（Vertex AI）経由でGoogleのGeminiに送信されます。通常のクラウド翻訳では抽出したテキストのみを送信し、元の画像や書籍ファイル全体は送信しません。画像を送信するのは、後述の「クラウド画像再読み取り」をユーザーが明示的に実行した場合に限られます。</p>
+          <p>クラウドでの自動翻訳を有効にした場合、ページの表示や先読み処理に伴い、翻訳対象のテキストを自動的に送信します。ページごとに翻訳ボタンを押す必要はありません。クラウドでの自動翻訳では画像を送信しません。</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>クラウド画像再読み取り</h3>
+          <p>セリフ比較画面などから、特定の吹き出しについてユーザーが手動でクラウド画像再読み取りを実行すると、本アプリケーションは以下のデータをサービス提供者のサーバーに送信します。</p>
+          <ul class="policy-list">
+            <li><strong>吹き出しの切り抜き画像：</strong>選択した1つの吹き出しのみを切り抜き、必要に応じて端末内で余白付与・縮小・JPEG変換した画像データ（上限2MB）です。ページ全体や書籍ファイル全体はアップロードしません。</li>
+            <li><strong>アプリが生成する識別子（UUID）：</strong>利用管理や不正利用防止のため、クラウド翻訳と共通のアプリ生成識別子を送信します。</li>
+            <li><strong>翻訳元・翻訳先の言語：</strong>文字認識の最適化および翻訳先言語の指定に使用します。</li>
+            <li><strong>購入状況：</strong>サービスの運用に使用します。</li>
+          </ul>
+          <p>切り抜き画像と言語に関する指示は、サービス提供者のサーバーからGoogle Cloud（Vertex AI）経由でGoogleのGeminiに送信され、セリフの文字認識と翻訳を行います。クラウド画像再読み取りはバックグラウンドで自動実行されることはなく、ユーザーが明示的に操作した場合にのみ実行されます。</p>
+          <p>初回利用時には、実際に送信される吹き出し切り抜き画像のプレビューを含む同意画面を表示します。2回目以降も、既定では送信前に吹き出し画像のプレビュー確認画面を表示し、この確認表示の有無は設定画面から変更できます。</p>
+          <p>サービス提供者のサーバーは、処理完了後に画像データを破棄し、画像の保存や、画像データ・認識原文・翻訳文のサーバーログ出力を行いません。Google側の処理および運用上の保持については、後述の「第三者サービス」および「データ保持ポリシー」に記載のとおり、適用されるGoogle Cloudの規約に従います。</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>AI解説</h3>
+          <p><strong>セリフ解説（クラウド）：</strong>クラウド版のセリフ解説を利用する際、原文、訳文、言語・講師設定、アプリが生成する識別子をサービス提供者のサーバーに送信します。解説の生成に必要なテキストや設定をGoogleのGeminiに送信します。</p>
+          <p><strong>セリフ解説（オンデバイス Apple Intelligence）：</strong>対応端末では、Apple Intelligenceを用いて端末内でシンプルなセリフ解説を生成できます。この処理では、セリフのテキストや識別子をサービス提供者のサーバーやGoogleのAIサービスに送信しません。</p>
+          <p><strong>ストーリー解説：</strong>ページURL、ページタイトルまたは手入力した作品名、翻訳先の言語、識別子、購入状況をサービス提供者のサーバーに送信します。URLやタイトルなど、解説の生成に必要な情報をGoogleのGeminiに送信します。情報の確認にGoogle検索を使用する場合もあります。ストーリー解説では画像を送信しません。この機能では、iOS・iPadOSではAppleのベンダー識別子（IDFV）を使用し、翻訳用にアプリが生成する識別子とは異なります。macOSでは現在、端末固有の識別子の代わりに固定値を送信します。</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>プラン・機能のAI質問</h3>
+          <p>プラン画面や設定画面では、料金プラン、利用制限、アプリの機能について任意でAIに質問できます。質問を送信すると、本アプリケーションは以下のデータをサービス提供者のサーバーに送信します。</p>
+          <ul class="policy-list">
+            <li><strong>入力した質問テキスト</strong>（最大200文字）。</li>
+            <li><strong>表示言語設定：</strong>お客様の言語で回答を生成するために使用します。</li>
+            <li><strong>アプリが生成する識別子（UUID）および購入状況：</strong>サービス運用や不正利用防止に使用します。</li>
+          </ul>
+          <p>質問テキストは、サービス提供者のサーバーからGoogle Cloud（Vertex AI）経由でGoogleのGeminiに送信され、回答を生成します。送信された質問内容、生成された回答、言語設定、購入状況、アプリが生成する識別子は、よくある質問の把握やサービス改善のため、サーバーログに記録し、Google Apps Script（スプレッドシート等）へ転送・記録します。質問には個人情報や機密情報を入力しないでください。</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>お問い合わせと広告の報告</h3>
+          <p>アプリ内からお問い合わせを送信すると、返信や不具合調査のため、メールアドレス、問い合わせカテゴリ、本文、アプリ名、任意で入力した対象URLをサービス提供者のサーバーに送信します。<strong>匿名で送信</strong>を有効にした場合は、お客様のメールアドレスの代わりにサービス提供者側の固定アドレスが送信されます（匿名送信では返信や状況連絡を行えません）。端末情報の添付を有効にした場合は、端末の種類、OS名・バージョン、アプリのバージョン・ビルド、地域・言語設定、購入状況も送信します。</p>
+          <p>広告や広告ブロック対象のサイトを報告すると、調査やフィルターの整備のため、報告対象URLと報告日時をサービス提供者のサーバーに送信します（サーバー側ではレート制限および運用ログのために接続元IPアドレスも利用します）。</p>
+          <p>これらの送信内容はGoogle Cloudで処理し、転送先が設定されている場合はGoogle Apps Scriptにも転送します。お問い合わせの内容や広告の報告情報は、サーバーログに記録します。</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>位置情報</h3>
+          <p>
+            本アプリケーションは、お客様のデバイスから正確な位置情報を収集しません。
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h3>ローカルファイルとコンテンツ</h3>
+          <p>
+            本アプリケーションは、閲覧と翻訳のために、ユーザーが選択した画像、アーカイブ、フォルダにアクセスする場合があります。
+            これらのファイルは端末内で処理されます。通常のクラウド翻訳を使用する場合は、コンテンツから抽出したセリフのテキストのみを上記の方法で送信し、元の画像やファイルはアップロードしません。
+            特定の吹き出しに対してユーザーが明示的に<strong>クラウド画像再読み取り</strong>を実行した場合に限り、「クラウド画像再読み取り」に記載の方法でその吹き出しの切り抜き画像のみを送信します。ページ全体や書籍ファイル全体がアップロードされることはありません。
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h3>プライバシーとセキュリティ</h3>
+          <p>オンデバイス翻訳およびオンデバイスのApple Intelligence機能では、テキストや画像を端末内で処理します。クラウド翻訳、クラウド画像再読み取り、クラウド版のAI解説、プラン・機能のAI質問では、上記の情報をサービス提供者のサーバーに送信し、GoogleのGeminiを利用して対象のテキストまたは吹き出しの切り抜き画像を処理します。サービス提供者は、個人情報を販売したり、翻訳・画像・解説のコンテンツを広告目的で使用したりすることはありません。</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>第三者サービス</h3>
+          <p>オンデバイス翻訳にはAppleの翻訳フレームワークを、対応端末でのオンデバイスによる吹き出し再読み取りやシンプルなセリフ解説にはApple Intelligence（Foundation Models）を使用します。クラウド翻訳、クラウド画像再読み取り、クラウド版のAI解説、プラン・機能のAI質問には、Google Cloud（Vertex AI）経由でGoogleのGeminiを使用します。サービス提供者は、送信された翻訳・画像・解説・質問のコンテンツをAIモデルの学習に使用しません。Googleは、顧客の事前の許可または指示なしに、顧客データをAIモデルの学習や調整に使用しないと説明しています。</p>
+          <p>モデルの学習利用が制限されることは、データが一切保持されず、サービス運用にも利用されないことを意味しません。Googleは、適用される規約や設定に基づき、不正利用の監視、キャッシュ、検索に基づく回答の提供などのためにデータを保持・処理する場合があります。ストーリー解説ではGoogle検索に基づく回答生成を使用する場合があります。</p>
+          <ul class="policy-list">
+            <li><a href="https://www.apple.com/legal/privacy/data/en/translation/" target="_blank" rel="noopener noreferrer">Appleの翻訳とプライバシー</a></li>
+            <li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance" target="_blank" rel="noopener noreferrer">Google Cloudの生成AIに関するデータの取り扱い</a></li>
+            <li><a href="https://cloud.google.com/terms/cloud-privacy-notice" target="_blank" rel="noopener noreferrer">Google Cloudのプライバシーに関する通知</a></li>
+          </ul>
+        </section>
+
+        <section class="policy-section">
+          <h3>データ保持ポリシー</h3>
+          <p><strong>翻訳・画像再読み取り・解説のコンテンツ：</strong>依頼された結果を提供するために処理します。翻訳結果、再読み取りによるテキスト結果、解説、キャッシュは端末内に保存される場合があります。クラウド画像再読み取りについては、サービス提供者のサーバーは処理後に切り抜き画像を破棄し、画像の保存や、画像データ・認識原文・翻訳文のサーバーログへの出力を行いません。以下のサーバーログやGoogle側の取り扱いは端末内の保存とは別であり、本ポリシーはデータが一切保持されないことを保証するものではありません。</p>
+          <p><strong>サーバーログ：</strong>サービス提供者のサーバーは、識別子、言語設定、購入状況、処理の種類、テキストの件数、処理時間、エラーなどの運用情報に加え、クラウド画像再読み取りでは画像のMIMEタイプおよびバイトサイズ（画像データやセリフ本文は含みません）を記録します。クラウド翻訳のサーバーログには不具合調査や重複リクエスト確認のためにリクエスト本文が含まれる場合があり、ストーリー解説のログには作品名（一部のエラーではURLも含む）が、プラン・機能のAI質問のログには質問文と回答が含まれます。ログはサービスの運用、不具合調査、不正利用防止に使用します。サーバー基盤がIPアドレスやリクエスト日時などの接続情報を記録する場合もあります。</p>
+          <p><strong>プランAI質問・お問い合わせ・報告：</strong>プラン・機能のAI質問における質問と回答、お問い合わせの送信内容（入力された場合はメールアドレスおよび本文を含む）、広告の報告対象URLと報告日時をサーバーログに記録し、対応・確認に使用するシステム（Google Apps Scriptやスプレッドシート等）に保持する場合があります。</p>
+          <p>保持期間は保存先のシステムや保持・削除設定によって異なり、本ポリシーでは一律の保持期間を保証していません。Google側の処理・保持には、適用されるサービス規約や設定が適用されます。保持されるデータの確認や削除のご依頼は、サービス提供者までご連絡ください。対応可能な内容は、対象のデータやシステムによって異なります。</p>
+          <p>対応する端末内データは、本アプリケーションの削除機能やキャッシュ消去機能で削除できます。特にmacOSでは、アプリケーションのアンインストールだけで、すべてのローカルファイル、書き出したファイル、バックアップが削除されるとは限りません。端末内のデータを削除しても、サーバーログや送信済みのお問い合わせ・質問などは削除されません。</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>お子様のプライバシー</h3>
+          <p>
+            本アプリケーションは、13歳未満のお子様から個人情報を意図的に収集することはありません。
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h3>プライバシーポリシーの変更</h3>
+          <p>
+            本アプリケーションやデータの取り扱いの変更に伴い、本プライバシーポリシーを更新する場合があります。
+            更新内容は、改訂日とともに本ページに掲載します。
+          </p>
+        </section>
+
+        <section class="policy-section">
+          <h3>ユーザーの選択</h3>
+          <p>テキストや吹き出しの切り抜き画像をサービス提供者のサーバーやGoogleのAIサービスへ送信したくない場合は、オンデバイス翻訳（および対応端末でのオンデバイスApple Intelligence機能）を使用し、クラウドでの自動翻訳を無効にして、クラウド翻訳、クラウドでのタイトル翻訳、クラウド画像再読み取り、クラウド版のセリフ解説、ストーリー解説、プラン・機能のAI質問を利用しないでください。クラウド画像再読み取りでは、設定画面で送信前の画像プレビュー確認を有効にしておくことで、送信する切り抜き画像を毎回確認できます。お問い合わせや広告の報告では、送信操作に応じて別途情報を送信します（お問い合わせはメールアドレスを入力せず匿名で送信することもできます）。アプリ内ブラウザで閲覧するウェブサイトにも、表示に必要な通信が発生します。</p>
+          <p>本アプリケーションを利用したり、コンテンツを閲覧したりするだけで、第三者AIサービスへのデータ共有に同意したものとはみなしません。</p>
+        </section>
+
+        <section class="policy-section">
+          <h3>お問い合わせ</h3>
+          <p>本アプリケーションの使用中にプライバシーに関するご質問がある場合は、サービス提供者までお問い合わせください。</p>
+          <div class="contact-card">
+            <span style="font-size: 1.3rem;">📧</span>
+            <div>
+              <div style="font-size: 0.8rem; color: #64748b; font-weight: 600; text-transform: uppercase;">
+                お問い合わせ先メールアドレス</div>
+              <a href="mailto:hi@cassaicus.com">hi@cassaicus.com</a>
+            </div>
+          </div>
+        </section>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Page Footer -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>&copy; <span id="year">2026</span> cassaicus.github.io All rights reserved.</div>
+      <div class="footer-links">
+        <a href="../index.html">Apps Showcase</a>
+        <a href="../support/index.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
