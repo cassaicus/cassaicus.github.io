@@ -37,7 +37,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 20px;
+      padding: calc(10px + env(safe-area-inset-top)) 20px 10px;
       background: rgba(11, 15, 23, 0.85);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -132,185 +132,106 @@
       max-width: 100%;
       height: auto;
       margin: 0 auto;
-      max-height: 56vh;
-      min-height: 240px;
+      max-height: 48vh;
+      min-height: 200px;
       object-fit: contain;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
     }
 
-    .guide-section {
-      width: 100%;
-      max-width: 760px;
-      padding: 14px 16px 4px;
-    }
-
-    .guide-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 14px 16px;
-      box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .guide-card::before {
-      content: "";
-      position: absolute;
-      top: -60px;
-      left: 20px;
-      width: 160px;
-      height: 160px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .guide-main {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-
-    .guide-icon-wrapper {
-      position: relative;
-      width: 50px;
-      height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .guide-btn-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.2);
-      position: relative;
-      z-index: 2;
-      display: block;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .guide-pulse-ring {
-      position: absolute;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: 2px solid rgba(56, 189, 248, 0.75);
-      animation: guide-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-      z-index: 1;
-    }
-
-    @keyframes guide-pulse {
-      0% {
-        transform: scale(0.85);
-        opacity: 0.95;
-      }
-
-      50% {
-        transform: scale(1.18);
-        opacity: 0.25;
-      }
-
-      100% {
-        transform: scale(0.85);
-        opacity: 0.95;
-      }
-    }
-
-    .guide-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .guide-badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0;
-      border-radius: 0;
-      background: none;
-      color: #38bdf8;
-      border: none;
-      margin-bottom: 4px;
-    }
-
-    .guide-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.01em;
-      margin-bottom: 3px;
-      line-height: 1.3;
-    }
-
-    .guide-desc {
-      font-size: 12px;
-      color: #94a3b8;
-      line-height: 1.45;
-    }
-
-    .guide-steps {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .step-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .step-num {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #38bdf8;
-      color: #04101c;
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .step-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    .step-detail {
-      font-size: 11px;
-      color: #94a3b8;
-      line-height: 1.4;
-    }
-
     .manga-section {
       width: 100%;
       max-width: 760px;
-      padding: 16px 16px 10px;
+      padding: 10px 14px 6px;
+    }
+
+    .featured-manga-card {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      border-radius: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.65), 0 0 22px -6px rgba(249, 115, 22, 0.28);
+    }
+
+    .featured-manga-card::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -30px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .featured-manga-card:hover {
+      border-color: rgba(251, 146, 60, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.7), 0 0 26px -4px rgba(249, 115, 22, 0.4);
+    }
+
+    .featured-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .featured-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .featured-desc {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin: 8px 0 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .featured-cta {
+      width: 100%;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .featured-cta .card-arrow {
+      font-size: 16px;
+      color: #ffffff;
+      font-weight: 800;
+      line-height: 1;
     }
 
     .section-header {
@@ -383,15 +304,15 @@
     }
 
     .card-icon {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 23px;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
     .card-meta {
@@ -466,14 +387,9 @@
       font-weight: 700;
     }
 
-    .icon-mushoku {
-      background: linear-gradient(135deg, #2563eb, #4f46e5);
-      border: 1px solid rgba(129, 140, 248, 0.45);
-    }
-
-    .icon-bluelock {
-      background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+    .icon-opm {
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      border: 1px solid rgba(251, 191, 36, 0.55);
     }
 
     .nav-tips-section {
@@ -585,7 +501,7 @@
 
     .dir-controls-wrapper {
       position: sticky;
-      top: 48px;
+      top: calc(46px + env(safe-area-inset-top));
       z-index: 40;
       background: rgba(11, 15, 23, 0.95);
       backdrop-filter: blur(16px);
@@ -781,7 +697,7 @@
 
     @media (max-width: 600px) {
       .top-nav {
-        padding: 8px 14px;
+        padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
       }
 
       .app-brand {
@@ -795,21 +711,16 @@
 
       .manga-page,
       .manga-hero img {
-        max-height: 52vh;
+        max-height: 44vh;
+        min-height: 185px;
       }
 
-      .guide-card {
+      .manga-section {
+        padding: 10px 12px 4px;
+      }
+
+      .featured-manga-card {
         padding: 12px 14px;
-      }
-
-      .guide-main {
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-
-      .guide-steps {
-        grid-template-columns: 1fr;
-        gap: 6px;
       }
 
       .grid,
@@ -818,7 +729,7 @@
       }
 
       .dir-controls-wrapper {
-        top: 42px;
+        top: calc(40px + env(safe-area-inset-top));
       }
     }
 
@@ -894,95 +805,26 @@
       <img src="6_51_25.jpeg" alt="Sample Manga" class="manga-page" loading="eager" fetchpriority="high">
     </div>
 
-    <div class="guide-section">
-      <div class="guide-card">
-        <div class="guide-main">
-          <div class="guide-icon-wrapper">
-            <div class="guide-pulse-ring"></div>
-            <img src="cloud_button.png"
-              onerror="this.onerror=null; this.src='data:image/png;base64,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';"
-              alt="クラウド翻訳ボタン" class="guide-btn-icon" width="54" height="54">
-          </div>
-          <div class="guide-content">
-            <span class="guide-badge" data-i18n="guide_badge">HOW TO TRANSLATE</span>
-            <h3 class="guide-title" data-i18n="guide_title">画面下のクラウド翻訳ボタンをタップ！</h3>
-            <p class="guide-desc" data-i18n="guide_desc">
-              下のツールバーのボタンを押すと上のサンプルを瞬時に翻訳します。翻訳後は画面をタップして閉じ、下の漫画へ進みましょう。
-            </p>
-          </div>
-        </div>
-
-        <div class="guide-steps">
-          <div class="step-box">
-            <div class="step-header">
-              <span class="step-num">1</span>
-              <span class="step-name" data-i18n="step1_name">サンプルを翻訳</span>
-            </div>
-            <div class="step-detail" data-i18n="step1_detail">画面下のクラウド翻訳ボタンを押し、画面タップで閉じます</div>
-          </div>
-          <div class="step-box">
-            <div class="step-header">
-              <span class="step-num">2</span>
-              <span class="step-name" data-i18n="step2_name">本番の漫画を読む</span>
-            </div>
-            <div class="step-detail" data-i18n="step2_detail">下の無料第1話を開くか、画面下の「&lt;」でメイン画面へ移動</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="manga-section">
-      <div class="section-header">
-        <span class="section-badge" data-i18n="section_badge">Free Episodes</span>
-        <h2 class="section-title" data-i18n="section_title">読みやすい公式漫画の第1話を今すぐ読む</h2>
-        <p class="section-subtitle" data-i18n="section_subtitle">ログイン不要ですぐ読める2作品を厳選。開いたらそのままクラウド翻訳ボタンでお楽しみください。</p>
-      </div>
-
-      <div class="grid">
-        <a href="https://comic-walker.com/detail/KC_001014_S?episodeType=first" class="manga-card">
-          <div>
-            <div class="card-top">
-              <div class="card-icon icon-mushoku">⚔️</div>
-              <div class="card-meta">
-                <div class="card-tag-row">
-                  <span class="tag-free" data-i18n="tag_free">第1話 無料</span>
-                  <span class="tag-site" data-i18n="mushoku_site">カドコミ (KadoComi)</span>
-                </div>
-                <div class="card-title" data-i18n="mushoku_title">無職転生 ～異世界行ったら本気だす～</div>
-              </div>
+      <a href="https://tonarinoyj.jp/episode/12207421984603368560" class="featured-manga-card">
+        <div class="featured-top">
+          <div class="card-icon icon-opm" aria-hidden="true">👊</div>
+          <div class="card-meta">
+            <div class="card-tag-row">
+              <span class="tag-free" data-i18n="opm_badge">第290話 無料</span>
+              <span class="tag-site" data-i18n="opm_site">となりのヤングジャンプ・ログイン不要</span>
             </div>
-            <div class="card-desc" data-i18n="mushoku_desc">
-              剣と魔法の異世界に赤ん坊として転生した男が、今度こそ本気で生き抜く王道ファンタジー！
-            </div>
+            <div class="featured-title" data-i18n="opm_title">ワンパンマン</div>
           </div>
-          <div class="card-bottom">
-            <span class="action-text" data-i18n="read_ch1">第1話を読む</span>
-            <span class="card-arrow">›</span>
-          </div>
-        </a>
-
-        <a href="https://pocket.shonenmagazine.com/title/00617/episode/213491" class="manga-card">
-          <div>
-            <div class="card-top">
-              <div class="card-icon icon-bluelock">⚽</div>
-              <div class="card-meta">
-                <div class="card-tag-row">
-                  <span class="tag-free" data-i18n="tag_free">第1話 無料</span>
-                  <span class="tag-site" data-i18n="bluelock_site">マガポケ</span>
-                </div>
-                <div class="card-title" data-i18n="bluelock_title">ブルーロック</div>
-              </div>
-            </div>
-            <div class="card-desc" data-i18n="bluelock_desc">
-              日本をW杯優勝に導くストライカーを創れ！300人の高校生FWが競い合う過酷なエゴイストサバイバル。
-            </div>
-          </div>
-          <div class="card-bottom">
-            <span class="action-text" data-i18n="read_ch1">第1話を読む</span>
-            <span class="card-arrow">›</span>
-          </div>
-        </a>
-      </div>
+        </div>
+        <div class="featured-desc" data-i18n="opm_desc">
+          どんな強敵も一撃で倒す最強ヒーロー！公式ページを開いて、そのままクラウド翻訳ボタンで楽しもう。
+        </div>
+        <div class="featured-cta">
+          <span data-i18n="opm_cta">今すぐ第290話を無料で読む</span>
+          <span class="card-arrow">›</span>
+        </div>
+      </a>
     </div>
 
     <section class="nav-tips-section">
@@ -1074,24 +916,11 @@
       "ja": {
         "title": "Manga Sample | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "画面下のクラウド翻訳ボタンをタップ！",
-        "guide_desc": "下のツールバーのボタンを押すと上のサンプルを瞬時に翻訳します。翻訳後は画面をタップして閉じ、下の漫画へ進みましょう。",
-        "step1_name": "サンプルを翻訳",
-        "step1_detail": "画面下のクラウド翻訳ボタンを押し、画面タップで閉じます",
-        "step2_name": "本番の漫画を読む",
-        "step2_detail": "下の無料第1話を開くか、画面下の「<」でメイン画面へ移動",
-        "section_badge": "Free Episodes",
-        "section_title": "読みやすい公式漫画の第1話を今すぐ読む",
-        "section_subtitle": "ログイン不要ですぐ読める2作品を厳選。開いたらそのままクラウド翻訳ボタンでお楽しみください。",
-        "tag_free": "第1話 無料",
-        "read_ch1": "第1話を読む",
-        "mushoku_title": "無職転生 ～異世界行ったら本気だす～",
-        "mushoku_site": "カドコミ (KadoComi)",
-        "mushoku_desc": "剣と魔法の異世界に赤ん坊として転生した男が、今度こそ本気で生き抜く王道ファンタジー！",
-        "bluelock_title": "ブルーロック",
-        "bluelock_site": "マガポケ",
-        "bluelock_desc": "日本をW杯優勝に導くストライカーを創れ！300人の高校生FWが競い合う過酷なエゴイストサバイバル。",
+        "opm_badge": "第290話 無料",
+        "opm_site": "となりのヤングジャンプ・ログイン不要",
+        "opm_title": "ワンパンマン",
+        "opm_desc": "どんな強敵も一撃で倒す最強ヒーロー！公式ページを開いて、そのままクラウド翻訳ボタンで楽しもう。",
+        "opm_cta": "今すぐ第290話を無料で読む",
         "tips_badge": "Next Steps",
         "tips_title": "好きな漫画サイトや他言語の作品を読むには",
         "tip_home_title": "画面下の「<」ボタンでメイン画面へ",
@@ -1115,24 +944,11 @@
       "en": {
         "title": "Manga Sample | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "Tap the Cloud Translate Button Below!",
-        "guide_desc": "Tap the button on the bottom toolbar to instantly translate the sample above. Tap the screen to close the overlay, then continue to real manga below.",
-        "step1_name": "Translate Sample",
-        "step1_detail": "Tap the Cloud Translate button below, then tap the screen to close",
-        "step2_name": "Read Real Manga",
-        "step2_detail": "Open a free Chapter 1 below, or tap \"<\" below to go to the main screen",
-        "section_badge": "Free Episodes",
-        "section_title": "Read Chapter 1 on Easy-to-Read Official Sites",
-        "section_subtitle": "Two handpicked series with no login required. Open one and tap the Cloud Translate button to read in your language!",
-        "tag_free": "Ch. 1 Free",
-        "read_ch1": "Read Chapter 1",
-        "mushoku_title": "Mushoku Tensei: Jobless Reincarnation",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Reborn as a baby in a world of swords and magic, a man vows to live his second life to the fullest in this acclaimed isekai fantasy!",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "To win the World Cup, Japan gathers 300 high school forwards in a brutal survival camp to forge the ultimate striker!",
+        "opm_badge": "Ep. 290 Free",
+        "opm_site": "Tonari no Young Jump • No Login",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "The ultimate hero who defeats any foe in one punch! Open the official page and tap Cloud Translate to read right away.",
+        "opm_cta": "Read Episode 290 Free Now",
         "tips_badge": "Next Steps",
         "tips_title": "How to Open Your Favorite Sites & Other Languages",
         "tip_home_title": "Tap \"<\" Below to Open the App's Main Screen",
@@ -1156,24 +972,11 @@
       "zh-Hant": {
         "title": "漫畫範例 | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "點擊畫面下方的雲端翻譯按鈕！",
-        "guide_desc": "點擊底部工具列的按鈕即可即時翻譯上方範例。翻譯後點擊畫面即可關閉，接著前往下方閱讀免費漫畫。",
-        "step1_name": "翻譯範例",
-        "step1_detail": "點擊下方雲端翻譯按鈕，完成後點擊畫面關閉",
-        "step2_name": "閱讀正式漫畫",
-        "step2_detail": "打開下方免費第1話，或點擊下方「<」前往主畫面",
-        "section_badge": "Free Episodes",
-        "section_title": "立即免費閱讀好讀官方漫畫第1話",
-        "section_subtitle": "精選2部免登入即可輕鬆翻頁的作品。打開後直接按下雲端翻譯按鈕即可暢讀！",
-        "tag_free": "第1話 免費",
-        "read_ch1": "閱讀第1話",
-        "mushoku_title": "無職轉生 ～到了異世界就拿出真本事～",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "轉生至劍與魔法的異世界成為嬰兒，發誓這次一定要認真活下去的王道奇幻大作！",
-        "bluelock_title": "藍色監獄 (Blue Lock)",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "為了帶領日本隊奪得世界盃冠軍！300名高中生前鋒在殘酷的生存競爭中爭奪唯一王座。",
+        "opm_badge": "第290話 免費",
+        "opm_site": "鄰座的YOUNG JUMP・免登入",
+        "opm_title": "一拳超人 (One-Punch Man)",
+        "opm_desc": "任何強敵都能一拳秒殺的最強英雄！打開官方頁面，直接按下雲端翻譯按鈕立即暢讀。",
+        "opm_cta": "立即免費閱讀第290話",
         "tips_badge": "Next Steps",
         "tips_title": "如何開啟喜愛的網站與其他語言漫畫",
         "tip_home_title": "點擊下方「<」按鈕回到 App 主畫面",
@@ -1197,24 +1000,11 @@
       "zh-Hans": {
         "title": "漫画示例 | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "点击画面下方的云端翻译按钮！",
-        "guide_desc": "点击底部工具栏的按钮即可即时翻译上方示例。翻译后点击画面关闭，然后继续阅读下方的免费漫画。",
-        "step1_name": "翻译示例",
-        "step1_detail": "点击下方云端翻译按钮，完成后点击画面关闭",
-        "step2_name": "阅读正式漫画",
-        "step2_detail": "打开下方免费第1话，或点击下方「<」前往主界面",
-        "section_badge": "Free Episodes",
-        "section_title": "立即免费阅读易读官方漫画第1话",
-        "section_subtitle": "精选2部无需登录、翻页流畅的热门作品。打开后直接点击云端翻译按钮即可畅读！",
-        "tag_free": "第1话 免费",
-        "read_ch1": "阅读第1话",
-        "mushoku_title": "无职转生 ～到了异世界就拿出真本事～",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "转生到剑与魔法的异世界成为婴儿，立誓这次一定要认真活下去的王道异世界奇幻巨作！",
-        "bluelock_title": "蓝色监狱 (Blue Lock)",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "为了带领日本队夺得世界杯冠军！300名高中生前锋在残酷的生存竞争中争夺唯一王座。",
+        "opm_badge": "第290话 免费",
+        "opm_site": "邻座的YOUNG JUMP・免登录",
+        "opm_title": "一拳超人 (One-Punch Man)",
+        "opm_desc": "任何强敌都能一拳秒杀的最强英雄！打开官方页面，直接点击云端翻译按钮即可畅读。",
+        "opm_cta": "立即免费阅读第290话",
         "tips_badge": "Next Steps",
         "tips_title": "如何打开喜欢的网站及其他语言漫画",
         "tip_home_title": "点击下方「<」按钮回到 App 主界面",
@@ -1238,24 +1028,11 @@
       "ko": {
         "title": "만화 샘플 | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "화면 아래 클라우드 번역 버튼을 탭하세요!",
-        "guide_desc": "하단 툴바의 버튼을 누르면 위 샘플이 즉시 번역됩니다. 번역 후 화면을 탭해 닫고 아래 만화로 이동해 보세요.",
-        "step1_name": "샘플 번역하기",
-        "step1_detail": "아래 클라우드 번역 버튼을 누르고 화면 탭으로 닫기",
-        "step2_name": "인기 만화 읽기",
-        "step2_detail": "아래 무료 1화를 열거나 하단 「<」로 메인 화면 이동",
-        "section_badge": "Free Episodes",
-        "section_title": "읽기 편한 공식 만화 1화 무료 감상",
-        "section_subtitle": "로그인 없이 바로 넘겨볼 수 있는 2편을 엄선했습니다. 작품을 열고 클라우드 번역 버튼으로 즐겨보세요!",
-        "tag_free": "1화 무료",
-        "read_ch1": "제1화 읽기",
-        "mushoku_title": "무직전생 ~이세계에 갔으면 최선을 다한다~",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "검과 마법의 이세계에 아기로 환생한 남자가 이번 생만큼은 진심으로 살아가는 왕도 이세계 판타지!",
-        "bluelock_title": "블루 록 (Blue Lock)",
-        "bluelock_site": "매거진 포켓",
-        "bluelock_desc": "일본을 월드컵 우승으로 이끌 스트라이커를 창조하라! 300명의 고교 공격수가 경쟁하는 서바이벌 배틀.",
+        "opm_badge": "290화 무료",
+        "opm_site": "토나리노 영점프 · 로그인 불필요",
+        "opm_title": "원펀맨 (One-Punch Man)",
+        "opm_desc": "어떤 강적도 한 방에 쓰러뜨리는 최강 히어로! 공식 페이지를 열고 클라우드 번역 버튼으로 바로 즐겨보세요.",
+        "opm_cta": "지금 290화 무료로 읽기",
         "tips_badge": "Next Steps",
         "tips_title": "원하는 사이트 및 다른 언어 만화 읽기",
         "tip_home_title": "화면 아래 「<」 버튼으로 앱 메인 화면 이동",
@@ -1279,24 +1056,11 @@
       "es": {
         "title": "Muestra de Manga | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "¡Toca el botón de traducción en la nube abajo!",
-        "guide_desc": "Pulsa el botón en la barra inferior para traducir al instante la muestra de arriba. Toca la pantalla para cerrar y sigue con los mangas de abajo.",
-        "step1_name": "Traduce la muestra",
-        "step1_detail": "Pulsa el botón de traducción en la nube abajo y toca para cerrar",
-        "step2_name": "Lee manga real",
-        "step2_detail": "Abre un Cap. 1 gratis abajo o pulsa \"<\" para ir al inicio",
-        "section_badge": "Free Episodes",
-        "section_title": "Lee el Capítulo 1 en sitios oficiales fáciles de leer",
-        "section_subtitle": "Dos grandes obras sin registro. Abre una y pulsa el botón de traducción en la nube para leer en tu idioma.",
-        "tag_free": "Cap. 1 Gratis",
-        "read_ch1": "Leer Capítulo 1",
-        "mushoku_title": "Mushoku Tensei: Jobless Reincarnation",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Reencarnado como bebé en un mundo de espadas y magia, un hombre jura vivir esta nueva vida sin arrepentimientos.",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "¡Para ganar el Mundial, 300 delanteros compiten en un campamento despiadado para crear al mayor goleador egoísta!",
+        "opm_badge": "Ep. 290 Gratis",
+        "opm_site": "Tonari no Young Jump • Sin registro",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "¡El héroe capaz de derrotar a cualquier enemigo de un solo golpe! Abre la página oficial y traduce al instante en la nube.",
+        "opm_cta": "Leer el Episodio 290 Gratis",
         "tips_badge": "Next Steps",
         "tips_title": "Cómo abrir tus sitios favoritos y otros idiomas",
         "tip_home_title": "Pulsa \"<\" abajo para ir a la pantalla principal",
@@ -1320,24 +1084,11 @@
       "fr": {
         "title": "Échantillon Manga | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "Appuyez sur le bouton de traduction cloud en bas !",
-        "guide_desc": "Appuyez sur le bouton de la barre inférieure pour traduire l'échantillon ci-dessus. Touchez l'écran pour fermer, puis passez aux mangas ci-dessous.",
-        "step1_name": "Traduire l'exemple",
-        "step1_detail": "Appuyez sur le bouton cloud en bas, puis touchez pour fermer",
-        "step2_name": "Lire un vrai manga",
-        "step2_detail": "Ouvrez un Ch. 1 gratuit ci-dessous ou appuyez sur « < » pour l'accueil",
-        "section_badge": "Free Episodes",
-        "section_title": "Lisez le Chapitre 1 sur des sites officiels fluides",
-        "section_subtitle": "Deux titres sélectionnés sans inscription. Ouvrez-en un et appuyez sur le bouton de traduction cloud pour lire dans votre langue !",
-        "tag_free": "Ch. 1 Gratuit",
-        "read_ch1": "Lire le Chapitre 1",
-        "mushoku_title": "Mushoku Tensei: Jobless Reincarnation",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Réincarné dans un monde d'épées et de magie, un homme décide de vivre enfin sa nouvelle vie sans aucun regret !",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "Pour remporter la Coupe du Monde, 300 attaquants lycéens s'affrontent dans un centre d'entraînement impitoyable.",
+        "opm_badge": "Ép. 290 Gratuit",
+        "opm_site": "Tonari no Young Jump • Sans inscription",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "Le héros invincible qui terrasse chaque ennemi d'un seul coup ! Ouvrez la page officielle et traduisez-la instantanément.",
+        "opm_cta": "Lire l'Épisode 290 Gratuitement",
         "tips_badge": "Next Steps",
         "tips_title": "Ouvrir vos sites préférés et d'autres langues",
         "tip_home_title": "Appuyez sur « < » en bas pour l'écran principal",
@@ -1361,24 +1112,11 @@
       "de": {
         "title": "Manga-Muster | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "Tippen Sie unten auf die Cloud-Übersetzungstaste!",
-        "guide_desc": "Tippen Sie auf die Taste in der unteren Leiste, um das Muster oben sofort zu übersetzen. Tippen Sie zum Schließen auf den Bildschirm und lesen Sie unten weiter.",
-        "step1_name": "Muster übersetzen",
-        "step1_detail": "Unten auf die Cloud-Taste tippen, dann zum Schließen tippen",
-        "step2_name": "Echte Manga lesen",
-        "step2_detail": "Unten Kapitel 1 gratis öffnen oder mit „<“ zum Hauptbildschirm",
-        "section_badge": "Free Episodes",
-        "section_title": "Kapitel 1 auf übersichtlichen offiziellen Seiten lesen",
-        "section_subtitle": "Zwei ausgewählte Titel ohne Anmeldung. Öffnen Sie ein Kapitel und tippen Sie auf die Cloud-Übersetzungstaste!",
-        "tag_free": "Kap. 1 Gratis",
-        "read_ch1": "Kapitel 1 lesen",
-        "mushoku_title": "Mushoku Tensei: Jobless Reincarnation",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "In einer Welt voller Schwerter und Magie wiedergeboren, schwört ein Mann, sein zweites Leben endlich voll auszukosten!",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "Um die Weltmeisterschaft zu gewinnen, kämpfen 300 junge Stürmer in einem gnadenlosen Bootcamp um den Spitzenplatz.",
+        "opm_badge": "Kap. 290 Gratis",
+        "opm_site": "Tonari no Young Jump • Ohne Login",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "Der unbesiegbare Held, der jeden Gegner mit einem Schlag besiegt! Öffne die offizielle Seite und übersetze sofort per Cloud.",
+        "opm_cta": "Kapitel 290 jetzt gratis lesen",
         "tips_badge": "Next Steps",
         "tips_title": "Eigene Seiten & andere Sprachen öffnen",
         "tip_home_title": "Mit „<“ unten zum Hauptbildschirm der App",
@@ -1402,24 +1140,11 @@
       "it": {
         "title": "Esempio Manga | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "Tocca il pulsante di traduzione cloud in basso!",
-        "guide_desc": "Premi il pulsante nella barra inferiore per tradurre subito l'esempio sopra. Tocca lo schermo per chiudere e continua con i manga qui sotto.",
-        "step1_name": "Traduci l'esempio",
-        "step1_detail": "Premi il pulsante cloud in basso e tocca lo schermo per chiudere",
-        "step2_name": "Leggi veri manga",
-        "step2_detail": "Apri un Cap. 1 gratis sotto o tocca \"<\" per la schermata principale",
-        "section_badge": "Free Episodes",
-        "section_title": "Leggi il Capitolo 1 su siti ufficiali comodi da leggere",
-        "section_subtitle": "Due titoli selezionati senza accesso richiesto. Apri un capitolo e premi il pulsante di traduzione cloud!",
-        "tag_free": "Cap. 1 Gratis",
-        "read_ch1": "Leggi Capitolo 1",
-        "mushoku_title": "Mushoku Tensei: Jobless Reincarnation",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Reincarnato in un mondo di spade e magia, un uomo decide di vivere finalmente la sua nuova vita senza rimpianti!",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "Per vincere la Coppa del Mondo, 300 giovani attaccanti si sfidano in una feroce selezione per diventare il bomber supremo.",
+        "opm_badge": "Cap. 290 Gratis",
+        "opm_site": "Tonari no Young Jump • Senza accesso",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "L'eroe imbattibile che sconfigge ogni nemico con un solo pugno! Apri la pagina ufficiale e traduci subito nel cloud.",
+        "opm_cta": "Leggi subito il Capitolo 290 Gratis",
         "tips_badge": "Next Steps",
         "tips_title": "Come aprire i tuoi siti preferiti e altre lingue",
         "tip_home_title": "Tocca \"<\" in basso per la schermata principale",
@@ -1443,24 +1168,11 @@
       "pt-BR": {
         "title": "Amostra de Mangá | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "COMO TRADUZIR",
-        "guide_title": "Toque no botão de tradução na nuvem abaixo!",
-        "guide_desc": "Toque no botão na barra inferior para traduzir a amostra acima na hora. Depois, toque na tela para fechar e continue lendo um mangá de verdade abaixo.",
-        "step1_name": "Traduza a amostra",
-        "step1_detail": "Toque no botão de tradução na nuvem abaixo e toque na tela para fechar",
-        "step2_name": "Leia mangás de verdade",
-        "step2_detail": "Abra um Cap. 1 grátis abaixo ou toque em \"<\" para ir à tela inicial",
-        "section_badge": "Capítulos Grátis",
-        "section_title": "Leia o Capítulo 1 em sites oficiais fáceis de ler",
-        "section_subtitle": "Dois sucessos sem precisar de login. Abra um capítulo e toque no botão de tradução na nuvem para ler em português!",
-        "tag_free": "Cap. 1 Grátis",
-        "read_ch1": "Ler Capítulo 1",
-        "mushoku_title": "Mushoku Tensei: Jobless Reincarnation",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Reencarnado em um mundo de espadas e magia, um homem decide viver sua segunda chance ao máximo nesta aclamada fantasia isekai!",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "Para vencer a Copa do Mundo, o Japão reúne 300 atacantes em um treinamento impiedoso para forjar o maior artilheiro!",
+        "opm_badge": "Cap. 290 Grátis",
+        "opm_site": "Tonari no Young Jump • Sem login",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "O herói imbatível que derrota qualquer inimigo com um só soco! Abra a página oficial e traduza na hora na nuvem.",
+        "opm_cta": "Ler Capítulo 290 Grátis Agora",
         "tips_badge": "Próximos Passos",
         "tips_title": "Como abrir seus sites favoritos e outros idiomas",
         "tip_home_title": "Toque em \"<\" abaixo para ir à tela principal",
@@ -1484,24 +1196,11 @@
       "ru": {
         "title": "Образец манги | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "Нажмите кнопку облачного перевода внизу!",
-        "guide_desc": "Нажмите кнопку на нижней панели, чтобы мгновенно перевести образец выше. Коснитесь экрана, чтобы закрыть перевод, и переходите к манге ниже.",
-        "step1_name": "Переведите образец",
-        "step1_detail": "Нажмите кнопку облачного перевода внизу и коснитесь экрана для закрытия",
-        "step2_name": "Читайте мангу",
-        "step2_detail": "Откройте бесплатную 1-ю главу ниже или нажмите «<» для перехода на главный экран",
-        "section_badge": "Free Episodes",
-        "section_title": "Читайте 1-ю главу на удобных официальных сайтах",
-        "section_subtitle": "Две популярные манги без регистрации. Откройте главу и нажмите кнопку облачного перевода!",
-        "tag_free": "1 гл. бесплатно",
-        "read_ch1": "Читать главу 1",
-        "mushoku_title": "Реинкарнация безработного (Mushoku Tensei)",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Переродившись младенцем в мире мечей и магии, герой решает прожить новую жизнь по-настоящему!",
-        "bluelock_title": "Синяя тюрьма: Блю Лок (Blue Lock)",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "Ради победы на ЧМ Япония собирает 300 лучших нападающих в жестоком лагере на выживание!",
+        "opm_badge": "Глава 290 бесплатно",
+        "opm_site": "Tonari no Young Jump • Без входа",
+        "opm_title": "Ванпанчмен (One-Punch Man)",
+        "opm_desc": "Непобедимый герой, побеждающий любого врага одним ударом! Откройте официальную страницу и переведите в облаке.",
+        "opm_cta": "Читать главу 290 бесплатно",
         "tips_badge": "Next Steps",
         "tips_title": "Как открыть свои сайты и мангу на других языках",
         "tip_home_title": "Нажмите «<» внизу, чтобы перейти на главный экран",
@@ -1525,24 +1224,11 @@
       "vi": {
         "title": "Mẫu truyện tranh | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "Nhấn nút dịch đám mây bên dưới!",
-        "guide_desc": "Nhấn nút trên thanh công cụ phía dưới để dịch ngay mẫu truyện ở trên. Chạm vào màn hình để đóng rồi tiếp tục đọc truyện bên dưới.",
-        "step1_name": "Dịch mẫu thử",
-        "step1_detail": "Nhấn nút dịch đám mây bên dưới, rồi chạm màn hình để đóng",
-        "step2_name": "Đọc manga thật",
-        "step2_detail": "Mở Chương 1 miễn phí bên dưới hoặc nhấn \"<\" để về màn hình chính",
-        "section_badge": "Free Episodes",
-        "section_title": "Đọc miễn phí Chương 1 trên trang chính thức dễ đọc",
-        "section_subtitle": "Tuyển chọn 2 bộ truyện không cần đăng nhập. Mở truyện và nhấn nút dịch đám mây để đọc ngay bằng tiếng Việt!",
-        "tag_free": "Chương 1 Miễn phí",
-        "read_ch1": "Đọc Chương 1",
-        "mushoku_title": "Mushoku Tensei: Thất Nghiệp Chuyển Sinh",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Chuyển sinh thành em bé trong thế giới kiếm và phép thuật, một người đàn ông quyết tâm sống hết mình ở kiếp thứ hai!",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "Để vô địch World Cup, 300 tiền đạo trẻ xuất sắc nhất Nhật Bản cạnh tranh trong một trại huấn luyện tàn khốc.",
+        "opm_badge": "Chương 290 Miễn phí",
+        "opm_site": "Tonari no Young Jump • Không cần đăng nhập",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "Người hùng vô địch hạ gục mọi kẻ thù chỉ bằng một đấm! Mở trang chính thức và nhấn dịch đám mây để đọc ngay.",
+        "opm_cta": "Đọc ngay Chương 290 Miễn phí",
         "tips_badge": "Next Steps",
         "tips_title": "Cách mở trang web yêu thích & ngôn ngữ khác",
         "tip_home_title": "Nhấn nút \"<\" bên dưới để về màn hình chính",
@@ -1566,24 +1252,11 @@
       "th": {
         "title": "ตัวอย่างมังงะ | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "แตะปุ่มแปลภาษาบนคลาวด์ด้านล่าง!",
-        "guide_desc": "แตะปุ่มที่แถบเครื่องมือด้านล่างเพื่อแปลตัวอย่างด้านบนทันที จากนั้นแตะหน้าจอเพื่อปิดแล้วไปอ่านมังงะจริงด้านล่างได้เลย",
-        "step1_name": "แปลตัวอย่าง",
-        "step1_detail": "กดปุ่มแปลคลาวด์ด้านล่าง แล้วแตะหน้าจอเพื่อปิด",
-        "step2_name": "อ่านมังงะจริง",
-        "step2_detail": "เปิดตอนที่ 1 ฟรีด้านล่าง หรือแตะ \"<\" เพื่อไปหน้าหลักของแอป",
-        "section_badge": "Free Episodes",
-        "section_title": "อ่านตอนที่ 1 ฟรีบนเว็บทางการที่อ่านง่าย",
-        "section_subtitle": "คัดสรร 2 เรื่องดังที่ไม่ต้องล็อกอิน เปิดแล้วกดปุ่มแปลภาษาบนคลาวด์เพื่ออ่านเป็นภาษาไทยได้ทันที!",
-        "tag_free": "ตอนที่ 1 ฟรี",
-        "read_ch1": "อ่านตอนที่ 1",
-        "mushoku_title": "เกิดชาตินี้พี่ต้องเทพ (Mushoku Tensei)",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "ชายผู้เกิดใหม่ในโลกแห่งดาบและเวทมนตร์ ตั้งปณิธานว่าจะใช้ชีวิตใหม่นี้อย่างจริงจังให้ถึงที่สุด!",
-        "bluelock_title": "Blue Lock (ขังดวลแข้ง)",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "เพื่อพาทีมชาติคว้าแชมป์ฟุตบอลโลก กองหน้ามัธยมปลาย 300 คนต้องเข้าสู่การทดสอบสุดโหดเพื่อสร้างสุดยอดกองหน้า!",
+        "opm_badge": "ตอนที่ 290 ฟรี",
+        "opm_site": "Tonari no Young Jump • ไม่ต้องล็อกอิน",
+        "opm_title": "One-Punch Man (วันพันช์แมน)",
+        "opm_desc": "ฮีโร่สุดแกร่งที่ล้มศัตรูได้ในหมัดเดียว! เปิดหน้าทางการแล้วกดปุ่มแปลคลาวด์เพื่ออ่านเป็นภาษาไทยได้ทันที",
+        "opm_cta": "อ่านตอนที่ 290 ฟรีเลย",
         "tips_badge": "Next Steps",
         "tips_title": "วิธีเปิดเว็บที่ชอบและอ่านมังงะภาษาอื่น",
         "tip_home_title": "แตะปุ่ม \"<\" ด้านล่างเพื่อไปหน้าหลักของแอป",
@@ -1607,24 +1280,11 @@
       "id": {
         "title": "Sampel Manga | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "HOW TO TRANSLATE",
-        "guide_title": "Ketuk tombol terjemahan cloud di bawah!",
-        "guide_desc": "Ketuk tombol di bilah alat bawah untuk langsung menerjemahkan sampel di atas. Ketuk layar untuk menutupnya, lalu lanjut baca manga di bawah.",
-        "step1_name": "Terjemahkan sampel",
-        "step1_detail": "Tekan tombol terjemahan cloud di bawah, lalu ketuk layar untuk menutup",
-        "step2_name": "Baca manga asli",
-        "step2_detail": "Buka Bab 1 gratis di bawah atau ketuk \"<\" untuk ke layar utama",
-        "section_badge": "Free Episodes",
-        "section_title": "Baca Bab 1 di situs resmi yang nyaman dibaca",
-        "section_subtitle": "Dua judul pilihan tanpa perlu login. Buka salah satunya dan tekan tombol terjemahan cloud untuk membaca!",
-        "tag_free": "Bab 1 Gratis",
-        "read_ch1": "Baca Bab 1",
-        "mushoku_title": "Mushoku Tensei: Jobless Reincarnation",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Terlahir kembali di dunia pedang dan sihir, seorang pria bertekad menjalani kehidupan keduanya dengan sungguh-sungguh!",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "Demi menjuarai Piala Dunia, 300 penyerang muda bersaing dalam kamp pelatihan brutal untuk melahirkan striker tertajam!",
+        "opm_badge": "Bab 290 Gratis",
+        "opm_site": "Tonari no Young Jump • Tanpa Login",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "Pahlawan terkuat yang mengalahkan musuh mana pun dengan satu pukulan! Buka halaman resmi dan terjemahkan lewat cloud.",
+        "opm_cta": "Baca Bab 290 Gratis Sekarang",
         "tips_badge": "Next Steps",
         "tips_title": "Cara membuka situs favorit & bahasa lain",
         "tip_home_title": "Ketuk \"<\" di bawah untuk ke layar utama aplikasi",
@@ -1648,24 +1308,11 @@
       "ar": {
         "title": "نموذج مانغا | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "طريقة الترجمة",
-        "guide_title": "اضغط على زر الترجمة السحابية بالأسفل!",
-        "guide_desc": "اضغط على الزر في الشريط السفلي لترجمة النموذج أعلاه فورًا. اضغط على الشاشة لإغلاق الترجمة، ثم انتقل لقراءة مانغا حقيقية بالأسفل.",
-        "step1_name": "ترجم النموذج",
-        "step1_detail": "اضغط زر الترجمة السحابية بالأسفل ثم المس الشاشة للإغلاق",
-        "step2_name": "اقرأ مانغا حقيقية",
-        "step2_detail": "افتح الفصل 1 مجانًا أدناه أو اضغط «<» للعودة للشاشة الرئيسية",
-        "section_badge": "فصول مجانية",
-        "section_title": "اقرأ الفصل 1 على مواقع رسمية سهلة القراءة",
-        "section_subtitle": "عملان مختاران بدون تسجيل دخول. افتح أحدهما واضغط زر الترجمة السحابية للقراءة بالعربية فورًا!",
-        "tag_free": "الفصل 1 مجاني",
-        "read_ch1": "اقرأ الفصل 1",
-        "mushoku_title": "موشوكو تينسي (Mushoku Tensei)",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "رجل يُعاد تجسيده في عالم السيوف والسحر ويقرر أن يعيش حياته الجديدة بكل جدية دون ندم!",
-        "bluelock_title": "بلو لوك (Blue Lock)",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "للفوز بكأس العالم، تجمع اليابان 300 مهاجم من طلاب الثانوية في معسكر قاسٍ لصناعة أعظم هداف أناني!",
+        "opm_badge": "الفصل 290 مجاني",
+        "opm_site": "Tonari no Young Jump • بدون تسجيل",
+        "opm_title": "ون بنش مان (One-Punch Man)",
+        "opm_desc": "البطل الذي يهزم أي عدو بلكمة واحدة! افتح الصفحة الرسمية واضغط زر الترجمة السحابية للقراءة فورًا.",
+        "opm_cta": "اقرأ الفصل 290 مجانًا الآن",
         "tips_badge": "الخطوات التالية",
         "tips_title": "كيف تفتح مواقعك المفضلة ولغات أخرى",
         "tip_home_title": "اضغط زر «<» بالأسفل للشاشة الرئيسية",
@@ -1689,24 +1336,11 @@
       "tr": {
         "title": "Manga Örneği | Manga Reader: AI Translator",
         "brand": "Manga Reader: AI Translator",
-        "guide_badge": "NASIL ÇEVRİLİR",
-        "guide_title": "Aşağıdaki Bulut Çeviri düğmesine dokunun!",
-        "guide_desc": "Yukarıdaki örneği anında çevirmek için alt araç çubuğundaki düğmeye dokunun. Kapatmak için ekrana dokunun ve aşağıdaki mangalara geçin.",
-        "step1_name": "Örneği çevirin",
-        "step1_detail": "Alttaki bulut çeviri düğmesine basın, kapatmak için ekrana dokunun",
-        "step2_name": "Gerçek manga okuyun",
-        "step2_detail": "Aşağıdan ücretsiz 1. bölümü açın veya ana ekran için \"<\" tuşuna basın",
-        "section_badge": "Ücretsiz Bölümler",
-        "section_title": "Okuması kolay resmi sitelerde 1. Bölümü okuyun",
-        "section_subtitle": "Giriş gerektirmeyen 2 seçkin seri. Birini açın ve Türkçe okumak için bulut çeviri düğmesine dokunun!",
-        "tag_free": "1. Bölüm Ücretsiz",
-        "read_ch1": "1. Bölümü Oku",
-        "mushoku_title": "Mushoku Tensei: Jobless Reincarnation",
-        "mushoku_site": "KadoComi (ComicWalker)",
-        "mushoku_desc": "Kılıç ve büyü dünyasında yeniden doğan bir adam, ikinci hayatını bu kez pişmanlık duymadan yaşamaya karar verir!",
-        "bluelock_title": "Blue Lock",
-        "bluelock_site": "Magazine Pocket",
-        "bluelock_desc": "Dünya Kupası'nı kazanmak için Japonya, en iyi golcüyü yetiştirmek adına 300 lise forvetini acımasız bir kampta yarıştırır!",
+        "opm_badge": "290. Bölüm Ücretsiz",
+        "opm_site": "Tonari no Young Jump • Giriş Gerekmez",
+        "opm_title": "One-Punch Man",
+        "opm_desc": "Her düşmanı tek yumrukta yenen efsane kahraman! Resmi sayfayı açın ve bulut çeviriyle anında okuyun.",
+        "opm_cta": "290. Bölümü Ücretsiz Oku",
         "tips_badge": "Sonraki Adımlar",
         "tips_title": "Favori sitelerinizi ve diğer dilleri nasıl okursunuz",
         "tip_home_title": "Ana ekran için alttaki \"<\" düğmesine dokunun",
