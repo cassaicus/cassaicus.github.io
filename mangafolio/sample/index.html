@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MangaFolio — Free Sample Manga</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f0f2f5;
+      --text: #1d1d1f;
+      --text-secondary: #5f6368;
+      --text-tertiary: #86868b;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #0071e3;
+      --accent-hover: #0062c4;
+      --accent-active: #0051a3;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --warning-bg: rgba(255, 149, 0, 0.1);
+      --warning-text: #9c5700;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1012;
+        --surface: #1b1c20;
+        --surface-subtle: #24262c;
+        --text: #f5f5f7;
+        --text-secondary: #b0b3bc;
+        --text-tertiary: #8e919a;
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #2997ff;
+        --accent-hover: #40a3ff;
+        --accent-active: #1a82e6;
+        --accent-soft: rgba(41, 151, 255, 0.16);
+        --warning-bg: rgba(255, 159, 10, 0.16);
+        --warning-text: #ffb340;
+        --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 4px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0071e3, #5856d6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
+    }
+
+    .lang-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .lang-picker select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 32px 7px 14px;
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      max-width: 195px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.15s ease;
+    }
+
+    html[dir="rtl"] .lang-picker select {
+      padding: 7px 14px 7px 32px;
+    }
+
+    .lang-picker select:hover,
+    .lang-picker select:focus-visible {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .lang-chevron {
+      position: absolute;
+      inset-inline-end: 12px;
+      pointer-events: none;
+      color: var(--text-tertiary);
+      font-size: 0.72rem;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-compact {
+      padding: 20px 24px;
+    }
+
+    /* Hero / Sample card */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 4vw, 1.85rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .desc {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
+      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(0, 113, 227, 0.34);
+    }
+
+    .download-btn:active {
+      background: var(--accent-active);
+      transform: translateY(1px);
+    }
+
+    .download-btn:focus-visible {
+      outline: 3px solid var(--accent-soft);
+      outline-offset: 2px;
+    }
+
+    .download-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .pill-warning {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .english-note {
+      margin: 14px 0 0;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .english-note-icon {
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    /* Section titles */
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* 3-step guide */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin: 0 0 2px;
+    }
+
+    .step-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.89rem;
+    }
+
+    /* Secondary link card */
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .muted-note {
+      margin: 8px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+    }
+
+    /* Mandatory credits block */
+    .credits-desc {
+      margin: 0 0 12px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .credits-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--text);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .credits-box strong {
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 14px 14px 36px;
+      }
+
+      .card, .card-compact {
+        padding: 20px 18px;
+        border-radius: 16px;
+      }
+
+      .header {
+        margin-bottom: 18px;
+      }
+
+      .lang-picker select {
+        max-width: 155px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">M</span>
+        <span>MangaFolio</span>
+      </div>
+      <div class="lang-picker">
+        <select id="lang-select" aria-label="Language"></select>
+        <span class="lang-chevron" aria-hidden="true">▾</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="hero-title">
+        <div class="badge" id="badge-text">Free Sample · English Edition · Vol. 1</div>
+        <h1 id="hero-title">Download a Free Sample Manga</h1>
+        <p class="subtitle" id="hero-subtitle">Give My Regards to Black Jack — Vol. 1 (English Edition)</p>
+        <p class="desc" id="hero-desc"></p>
+
+        <a id="download-btn" class="download-btn" href="#" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+          <span id="download-btn-label">Download Sample ZIP (~300 MB)</span>
+        </a>
+
+        <div class="meta-row">
+          <span class="pill" id="meta-format">Format: ZIP (PDF)</span>
+          <span class="pill" id="meta-size">Size: ~300 MB</span>
+          <span class="pill pill-warning" id="meta-wifi">Wi-Fi recommended</span>
+        </div>
+
+        <div class="english-note" id="english-note-box">
+          <span class="english-note-icon" aria-hidden="true">ℹ️</span>
+          <span id="english-note-text"></span>
+        </div>
+      </section>
+
+      <section class="card card-compact" aria-labelledby="steps-title">
+        <h2 id="steps-title">How to open in MangaFolio</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <p class="step-title" id="step1-title"></p>
+              <p class="step-desc" id="step1-desc"></p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <p class="step-title" id="step2-title"></p>
+              <p class="step-desc" id="step2-desc"></p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <p class="step-title" id="step3-title"></p>
+              <p class="step-desc" id="step3-desc"></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card card-compact" aria-labelledby="more-title">
+        <h2 id="more-title">More volumes &amp; Japanese edition</h2>
+        <p class="desc" id="more-desc" style="margin-bottom: 0;"></p>
+        <p class="muted-note" id="more-site-note"></p>
+        <a id="official-link" class="secondary-btn" href="https://densho810.com/free/" target="_blank" rel="noopener noreferrer">
+          <span id="more-btn-label">Visit Official Site</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section class="card card-compact" aria-labelledby="credits-title">
+        <h2 id="credits-title">Credits &amp; License</h2>
+        <p class="credits-desc" id="credits-desc"></p>
+        <!-- Mandatory verbatim credit block required by Densho Bato / Sato Manga Works secondary-use terms -->
+        <div class="credits-box">
+          <div><strong>Title:</strong> Give My Regards to Black Jack</div>
+          <div><strong>Author:</strong> SHUHO SATO</div>
+          <div><strong>Site:</strong> <a id="credit-site-link" href="https://densho810.com/free/" target="_blank" rel="noopener noreferrer">Manga on Web</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <span>MangaFolio</span>
+        <span aria-hidden="true">·</span>
+        <a id="privacy-link" href="https://cassaicus.github.io/privacypolicy/mangafolio.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </div>
+      <div id="footer-note"></div>
+    </footer>
+  </div>
+
+  <script>
+    const CONFIG = {
+      // GitHub Releases asset URL (can be replaced with a Cloudflare R2 URL later)
+      sampleDownloadUrl: "https://github.com/cassaicus/cassaicus.github.io/releases/download/sample-v1/Give_My_Regards_to_Black_Jack_Vol1_EN.zip",
+      sampleFileSize: "~300 MB",
+      sampleFormat: "ZIP (PDF)",
+      officialDenshoUrl: "https://densho810.com/free/",
+      privacyPolicyUrl: "https://cassaicus.github.io/privacypolicy/mangafolio.html"
+    };
+
+    const LANGUAGE_NAMES = {
+      en: "English",
+      ja: "日本語",
+      ar: "العربية",
+      "zh-Hans": "简体中文",
+      "zh-Hant": "繁體中文",
+      da: "Dansk",
+      nl: "Nederlands",
+      fr: "Français",
+      de: "Deutsch",
+      hi: "हिन्दी",
+      id: "Bahasa Indonesia",
+      it: "Italiano",
+      ko: "한국어",
+      nb: "Norsk",
+      pl: "Polski",
+      "pt-BR": "Português (Brasil)",
+      "pt-PT": "Português (Portugal)",
+      ru: "Русский",
+      "es-419": "Español (Latinoamérica)",
+      es: "Español (España)",
+      sv: "Svenska",
+      th: "ไทย",
+      tr: "Türkçe",
+      uk: "Українська",
+      vi: "Tiếng Việt"
+    };
+
+    const TRANSLATIONS = {
+      en: {
+        pageTitle: "MangaFolio — Free Sample Manga",
+        langLabel: "Language",
+        badge: "Free Sample · English Edition · Vol. 1",
+        heroTitle: "Download a Free Sample Manga",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (English Edition)",
+        heroDesc: "Don't have any manga files yet? Download this official free sample volume and try reading it right away in MangaFolio. You can open the ZIP file directly without unzipping.",
+        downloadButton: "Download Sample ZIP (~300 MB)",
+        fileSizeLabel: "Size",
+        formatLabel: "Format",
+        wifiNote: "Wi-Fi recommended (~300 MB)",
+        englishContentNote: "The manga text inside this sample volume is in English.",
+        stepsTitle: "How to open in MangaFolio",
+        step1Title: "Download the ZIP file",
+        step1Desc: "Tap the button above and select Download in Safari.",
+        step2Title: "Open MangaFolio",
+        step2Desc: "Tap Open Files on iPhone or iPad, or drag and drop the file on Mac.",
+        step3Title: "Choose the ZIP file and read",
+        step3Desc: "Pick the downloaded ZIP from Downloads. MangaFolio opens it directly without unzipping.",
+        moreTitle: "More volumes & Japanese edition",
+        moreDesc: "All 13 volumes and the Japanese edition are available free of charge on the official site.",
+        moreSiteNote: "Note: The official page is in Japanese.",
+        moreButton: "Visit Official Site",
+        creditsTitle: "Credits & License",
+        creditsDesc: "This volume is freely distributed in accordance with the official secondary-use terms of Sato Manga Works (Manga on Web).",
+        privacyLink: "Privacy Policy",
+        footerNote: "Free sample download page for MangaFolio"
+      },
+      ja: {
+        pageTitle: "MangaFolio — 無料サンプルマンガ",
+        langLabel: "言語",
+        badge: "無料サンプル · 英語版 · 第1巻",
+        heroTitle: "無料サンプルマンガをダウンロード",
+        heroSubtitle: "Give My Regards to Black Jack — 第1巻（英語版）",
+        heroDesc: "まだマンガファイルをお持ちでない方は、こちらの公式無料サンプルをダウンロードして、MangaFolioですぐにお試しいただけます。ZIPファイルは解凍せずにそのまま開けます。",
+        downloadButton: "サンプルZIPをダウンロード（約300 MB）",
+        fileSizeLabel: "サイズ",
+        formatLabel: "形式",
+        wifiNote: "大容量のためWi-Fi環境を推奨（約300 MB）",
+        englishContentNote: "このページのサンプル第1巻の本文は英語版です。日本語版は下の公式サイトからダウンロードできます。",
+        stepsTitle: "MangaFolioでの開き方",
+        step1Title: "ZIPファイルをダウンロード",
+        step1Desc: "上のボタンをタップし、Safariで「ダウンロード」を選びます。",
+        step2Title: "MangaFolioを開く",
+        step2Desc: "iPhone / iPadでは「ファイルを開く」をタップ、Macではファイルをドラッグ＆ドロップします。",
+        step3Title: "ZIPファイルを選択して読む",
+        step3Desc: "「ダウンロード」フォルダのZIPファイルを選ぶだけで、解凍せずにそのまま閲覧できます。",
+        moreTitle: "日本語版・全13巻はこちら",
+        moreDesc: "日本語版および全13巻は、公式配布ページ（電書バト）から無料でダウンロードできます。",
+        moreSiteNote: "公式サイトでは日本語版・英語版ともに無料で公開されています。",
+        moreButton: "公式サイトを開く",
+        creditsTitle: "クレジット・ライセンス表記",
+        creditsDesc: "本作品は、佐藤漫画製作所（漫画 on web / 電書バト）の公式二次利用規約に基づいて無償配布しています。",
+        privacyLink: "プライバシーポリシー",
+        footerNote: "MangaFolio 無料サンプル配布ページ"
+      },
+      ar: {
+        pageTitle: "MangaFolio — مانجا تجريبية مجانية",
+        langLabel: "اللغة",
+        badge: "عينة مجانية · النسخة الإنجليزية · المجلد 1",
+        heroTitle: "تنزيل مانجا تجريبية مجانية",
+        heroSubtitle: "Give My Regards to Black Jack — المجلد 1 (النسخة الإنجليزية)",
+        heroDesc: "هل لا توجد لديك ملفات مانجا بعد؟ نزّل هذا المجلد الرسمي المجاني وجرّب قراءته فورًا في MangaFolio. يمكنك فتح ملف ZIP مباشرةً دون الحاجة إلى فك الضغط.",
+        downloadButton: "تنزيل ملف ZIP التجريبي (≈300 MB)",
+        fileSizeLabel: "الحجم",
+        formatLabel: "التنسيق",
+        wifiNote: "يُنصح باستخدام Wi-Fi (≈300 MB)",
+        englishContentNote: "ملاحظة: نص المانجا داخل هذا المجلد التجريبي باللغة الإنجليزية.",
+        stepsTitle: "كيفية الفتح في MangaFolio",
+        step1Title: "تنزيل ملف ZIP",
+        step1Desc: "اضغط على الزر أعلاه واختر تنزيل في Safari.",
+        step2Title: "افتح MangaFolio",
+        step2Desc: "اضغط على فتح الملفات على iPhone أو iPad، أو اسحب الملف وأفلته على Mac.",
+        step3Title: "اختر ملف ZIP وابدأ القراءة",
+        step3Desc: "حدد ملف ZIP الذي تم تنزيله من مجلد التنزيلات. يفتحه MangaFolio مباشرةً دون فك الضغط.",
+        moreTitle: "المزيد من المجلدات والنسخة اليابانية",
+        moreDesc: "تتوفر جميع المجلدات الـ13 والنسخة اليابانية مجانًا على الموقع الرسمي.",
+        moreSiteNote: "ملاحظة: الصفحة الرسمية باللغة اليابانية.",
+        moreButton: "زيارة الموقع الرسمي",
+        creditsTitle: "الحقوق والترخيص",
+        creditsDesc: "يُوزَّع هذا المجلد مجانًا وفقًا لشروط الاستخدام الثانوي الرسمية لـ Sato Manga Works (Manga on Web).",
+        privacyLink: "سياسة الخصوصية",
+        footerNote: "صفحة تنزيل العينة المجانية لتطبيق MangaFolio"
+      },
+      "zh-Hans": {
+        pageTitle: "MangaFolio — 免费示例漫画",
+        langLabel: "语言",
+        badge: "免费示例 · 英文版 · 第1卷",
+        heroTitle: "下载免费示例漫画",
+        heroSubtitle: "Give My Regards to Black Jack — 第1卷（英文版）",
+        heroDesc: "还没有漫画文件？下载这本官方免费示例漫画，即可在 MangaFolio 中立即体验阅读。ZIP 文件无需解压即可直接打开。",
+        downloadButton: "下载示例 ZIP（约 300 MB）",
+        fileSizeLabel: "大小",
+        formatLabel: "格式",
+        wifiNote: "建议使用 Wi-Fi（约 300 MB）",
+        englishContentNote: "提示：本示例第1卷的漫画内容为英文。",
+        stepsTitle: "如何在 MangaFolio 中打开",
+        step1Title: "下载 ZIP 文件",
+        step1Desc: "点击上方按钮，在 Safari 中选择“下载”。",
+        step2Title: "打开 MangaFolio",
+        step2Desc: "在 iPhone 或 iPad 上点击“打开文件”，或在 Mac 上拖放该文件。",
+        step3Title: "选择 ZIP 文件开始阅读",
+        step3Desc: "在“下载”文件夹中选择刚刚下载的 ZIP 文件，MangaFolio 无需解压即可直接打开。",
+        moreTitle: "更多卷数与日文版",
+        moreDesc: "全部 13 卷及日文版均可前往官方网站免费下载。",
+        moreSiteNote: "提示：官方页面为日文界面。",
+        moreButton: "访问官方网站",
+        creditsTitle: "版权与许可信息",
+        creditsDesc: "本卷依据佐藤漫画制作所（Manga on Web）的官方二次利用条款免费分发。",
+        privacyLink: "隐私政策",
+        footerNote: "MangaFolio 免费示例下载页面"
+      },
+      "zh-Hant": {
+        pageTitle: "MangaFolio — 免費範例漫畫",
+        langLabel: "語言",
+        badge: "免費範例 · 英文版 · 第1卷",
+        heroTitle: "下載免費範例漫畫",
+        heroSubtitle: "Give My Regards to Black Jack — 第1卷（英文版）",
+        heroDesc: "還沒有漫畫檔案嗎？下載這本官方免費範例漫畫，即可在 MangaFolio 中立即體驗閱讀。ZIP 檔案無需解壓縮即可直接開啟。",
+        downloadButton: "下載範例 ZIP（約 300 MB）",
+        fileSizeLabel: "大小",
+        formatLabel: "格式",
+        wifiNote: "建議使用 Wi-Fi（約 300 MB）",
+        englishContentNote: "提示：本範例第1卷的漫畫內容為英文。",
+        stepsTitle: "如何在 MangaFolio 中開啟",
+        step1Title: "下載 ZIP 檔案",
+        step1Desc: "點一下上方按鈕，並在 Safari 中選擇「下載」。",
+        step2Title: "開啟 MangaFolio",
+        step2Desc: "在 iPhone 或 iPad 上點選「開啟檔案」，或在 Mac 上拖放檔案。",
+        step3Title: "選擇 ZIP 檔案開始閱讀",
+        step3Desc: "從「下載項目」中選取剛下載的 ZIP 檔案，MangaFolio 無需解壓縮即可直接開啟。",
+        moreTitle: "更多卷數與日文版",
+        moreDesc: "全部 13 卷及日文版皆可前往官方網站免費下載。",
+        moreSiteNote: "提示：官方頁面為日文介面。",
+        moreButton: "前往官方網站",
+        creditsTitle: "版權與授權資訊",
+        creditsDesc: "本卷依據佐藤漫畫製作所（Manga on Web）的官方二次利用條款免費發佈。",
+        privacyLink: "隱私權政策",
+        footerNote: "MangaFolio 免費範例下載頁面"
+      },
+      da: {
+        pageTitle: "MangaFolio — Gratis prøvemanga",
+        langLabel: "Sprog",
+        badge: "Gratis prøve · Engelsk udgave · Bind 1",
+        heroTitle: "Download en gratis prøvemanga",
+        heroSubtitle: "Give My Regards to Black Jack — Bind 1 (Engelsk udgave)",
+        heroDesc: "Har du ingen mangafiler endnu? Download dette officielle gratis prøvebind, og prøv at læse det med det samme i MangaFolio. ZIP-filen kan åbnes direkte uden udpakning.",
+        downloadButton: "Download prøve-ZIP (~300 MB)",
+        fileSizeLabel: "Størrelse",
+        formatLabel: "Format",
+        wifiNote: "Wi-Fi anbefales (~300 MB)",
+        englishContentNote: "Bemærk: Mangateksten i dette prøvebind er på engelsk.",
+        stepsTitle: "Sådan åbner du i MangaFolio",
+        step1Title: "Download ZIP-filen",
+        step1Desc: "Tryk på knappen ovenfor, og vælg Download i Safari.",
+        step2Title: "Åbn MangaFolio",
+        step2Desc: "Tryk på Åbn filer på iPhone eller iPad, eller træk og slip filen på Mac.",
+        step3Title: "Vælg ZIP-filen og læs",
+        step3Desc: "Vælg den downloadede ZIP-fil fra Overførsler. MangaFolio åbner den direkte uden udpakning.",
+        moreTitle: "Flere bind og japansk udgave",
+        moreDesc: "Alle 13 bind og den japanske udgave er tilgængelige gratis på den officielle side.",
+        moreSiteNote: "Bemærk: Den officielle side er på japansk.",
+        moreButton: "Besøg officiel side",
+        creditsTitle: "Kreditering og licens",
+        creditsDesc: "Dette bind distribueres gratis i henhold til de officielle vilkår for sekundær brug fra Sato Manga Works (Manga on Web).",
+        privacyLink: "Privatlivspolitik",
+        footerNote: "Gratis prøvedownloadside til MangaFolio"
+      },
+      nl: {
+        pageTitle: "MangaFolio — Gratis proefmanga",
+        langLabel: "Taal",
+        badge: "Gratis voorbeeld · Engelse editie · Deel 1",
+        heroTitle: "Download een gratis proefmanga",
+        heroSubtitle: "Give My Regards to Black Jack — Deel 1 (Engelse editie)",
+        heroDesc: "Heb je nog geen mangabestanden? Download dit officiële gratis voorbeelddeel en lees het meteen in MangaFolio. Je kunt het ZIP-bestand direct openen zonder uit te pakken.",
+        downloadButton: "Download voorbeeld-ZIP (~300 MB)",
+        fileSizeLabel: "Grootte",
+        formatLabel: "Formaat",
+        wifiNote: "Wi-Fi aanbevolen (~300 MB)",
+        englishContentNote: "Opmerking: de mangatekst in dit voorbeelddeel is in het Engels.",
+        stepsTitle: "Openen in MangaFolio",
+        step1Title: "Download het ZIP-bestand",
+        step1Desc: "Tik op de knop hierboven en kies Download in Safari.",
+        step2Title: "Open MangaFolio",
+        step2Desc: "Tik op Bestanden openen op iPhone of iPad, of sleep het bestand op Mac.",
+        step3Title: "Kies het ZIP-bestand en lees",
+        step3Desc: "Selecteer het gedownloade ZIP-bestand uit Downloads. MangaFolio opent het direct zonder uit te pakken.",
+        moreTitle: "Meer delen & Japanse editie",
+        moreDesc: "Alle 13 delen en de Japanse editie zijn gratis beschikbaar op de officiële website.",
+        moreSiteNote: "Opmerking: de officiële pagina is in het Japans.",
+        moreButton: "Naar officiële site",
+        creditsTitle: "Credits & licentie",
+        creditsDesc: "Dit deel wordt gratis verspreid volgens de officiële voorwaarden voor secundair gebruik van Sato Manga Works (Manga on Web).",
+        privacyLink: "Privacybeleid",
+        footerNote: "Gratis voorbeelddownloadpagina voor MangaFolio"
+      },
+      fr: {
+        pageTitle: "MangaFolio — Manga d’essai gratuit",
+        langLabel: "Langue",
+        badge: "Échantillon gratuit · Édition anglaise · Vol. 1",
+        heroTitle: "Télécharger un manga d’essai gratuit",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (Édition anglaise)",
+        heroDesc: "Vous n’avez pas encore de fichiers manga ? Téléchargez ce premier volume officiel gratuit et essayez-le immédiatement dans MangaFolio. Le fichier ZIP s’ouvre directement sans décompression.",
+        downloadButton: "Télécharger le ZIP d’essai (~300 MB)",
+        fileSizeLabel: "Taille",
+        formatLabel: "Format",
+        wifiNote: "Wi-Fi recommandé (~300 MB)",
+        englishContentNote: "Remarque : le texte du manga dans cet échantillon est en anglais.",
+        stepsTitle: "Comment l’ouvrir dans MangaFolio",
+        step1Title: "Téléchargez le fichier ZIP",
+        step1Desc: "Touchez le bouton ci-dessus et choisissez Télécharger dans Safari.",
+        step2Title: "Ouvrez MangaFolio",
+        step2Desc: "Touchez Ouvrir des fichiers sur iPhone ou iPad, ou glissez-déposez le fichier sur Mac.",
+        step3Title: "Sélectionnez le ZIP et lisez",
+        step3Desc: "Choisissez le fichier ZIP dans Téléchargements. MangaFolio l’ouvre directement sans le décompresser.",
+        moreTitle: "Autres volumes et édition japonaise",
+        moreDesc: "Les 13 volumes et l’édition japonaise sont disponibles gratuitement sur le site officiel.",
+        moreSiteNote: "Remarque : la page officielle est en japonais.",
+        moreButton: "Visiter le site officiel",
+        creditsTitle: "Crédits et licence",
+        creditsDesc: "Ce volume est distribué gratuitement conformément aux conditions officielles de réutilisation de Sato Manga Works (Manga on Web).",
+        privacyLink: "Politique de confidentialité",
+        footerNote: "Page de téléchargement d’échantillon gratuit pour MangaFolio"
+      },
+      de: {
+        pageTitle: "MangaFolio — Kostenloser Beispiel-Manga",
+        langLabel: "Sprache",
+        badge: "Kostenlose Probe · Englische Ausgabe · Band 1",
+        heroTitle: "Kostenlosen Beispiel-Manga herunterladen",
+        heroSubtitle: "Give My Regards to Black Jack — Band 1 (Englische Ausgabe)",
+        heroDesc: "Du hast noch keine Manga-Dateien? Lade diesen offiziellen, kostenlosen Beispielband herunter und lies ihn sofort in MangaFolio. Die ZIP-Datei lässt sich direkt ohne Entpacken öffnen.",
+        downloadButton: "Beispiel-ZIP herunterladen (~300 MB)",
+        fileSizeLabel: "Größe",
+        formatLabel: "Format",
+        wifiNote: "WLAN empfohlen (~300 MB)",
+        englishContentNote: "Hinweis: Der Manga-Text in diesem Beispielband ist auf Englisch.",
+        stepsTitle: "So öffnest du die Datei in MangaFolio",
+        step1Title: "ZIP-Datei herunterladen",
+        step1Desc: "Tippe oben auf die Schaltfläche und wähle in Safari „Laden“.",
+        step2Title: "MangaFolio öffnen",
+        step2Desc: "Tippe auf iPhone oder iPad auf „Dateien öffnen“ oder ziehe die Datei auf dem Mac per Drag & Drop in die App.",
+        step3Title: "ZIP-Datei auswählen und lesen",
+        step3Desc: "Wähle die heruntergeladene ZIP-Datei unter „Downloads“. MangaFolio öffnet sie direkt ohne Entpacken.",
+        moreTitle: "Weitere Bände & japanische Ausgabe",
+        moreDesc: "Alle 13 Bände sowie die japanische Ausgabe sind kostenlos auf der offiziellen Website verfügbar.",
+        moreSiteNote: "Hinweis: Die offizielle Seite ist auf Japanisch.",
+        moreButton: "Offizielle Website besuchen",
+        creditsTitle: "Quellenangabe & Lizenz",
+        creditsDesc: "Dieser Band wird kostenlos gemäß den offiziellen Bedingungen zur Zweitnutzung von Sato Manga Works (Manga on Web) bereitgestellt.",
+        privacyLink: "Datenschutzrichtlinie",
+        footerNote: "Kostenlose Beispiel-Downloadseite für MangaFolio"
+      },
+      hi: {
+        pageTitle: "MangaFolio — निःशुल्क सैंपल मंगा",
+        langLabel: "भाषा",
+        badge: "निःशुल्क सैंपल · अंग्रेज़ी संस्करण · खंड 1",
+        heroTitle: "निःशुल्क सैंपल मंगा डाउनलोड करें",
+        heroSubtitle: "Give My Regards to Black Jack — खंड 1 (अंग्रेज़ी संस्करण)",
+        heroDesc: "क्या आपके पास अभी मंगा फ़ाइलें नहीं हैं? यह आधिकारिक निःशुल्क सैंपल खंड डाउनलोड करें और इसे तुरंत MangaFolio में पढ़ें। ZIP फ़ाइल को अनज़िप किए बिना सीधे खोला जा सकता है।",
+        downloadButton: "सैंपल ZIP डाउनलोड करें (~300 MB)",
+        fileSizeLabel: "आकार",
+        formatLabel: "फ़ॉर्मैट",
+        wifiNote: "Wi-Fi की सलाह दी जाती है (~300 MB)",
+        englishContentNote: "नोट: इस सैंपल खंड में मंगा का टेक्स्ट अंग्रेज़ी भाषा में है।",
+        stepsTitle: "MangaFolio में कैसे खोलें",
+        step1Title: "ZIP फ़ाइल डाउनलोड करें",
+        step1Desc: "ऊपर दिए बटन पर टैप करें और Safari में डाउनलोड चुनें।",
+        step2Title: "MangaFolio खोलें",
+        step2Desc: "iPhone या iPad पर Open Files पर टैप करें, या Mac पर फ़ाइल को ड्रैग और ड्रॉप करें।",
+        step3Title: "ZIP फ़ाइल चुनें और पढ़ें",
+        step3Desc: "Downloads फ़ोल्डर से डाउनलोड की गई ZIP फ़ाइल चुनें। MangaFolio इसे अनज़िप किए बिना सीधे खोलता है।",
+        moreTitle: "अन्य खंड और जापानी संस्करण",
+        moreDesc: "सभी 13 खंड और जापानी संस्करण आधिकारिक वेबसाइट पर निःशुल्क उपलब्ध हैं।",
+        moreSiteNote: "नोट: आधिकारिक पेज जापानी भाषा में है।",
+        moreButton: "आधिकारिक वेबसाइट देखें",
+        creditsTitle: "क्रेडिट और लाइसेंस",
+        creditsDesc: "यह खंड Sato Manga Works (Manga on Web) की आधिकारिक द्वितीयक उपयोग शर्तों के अनुसार निःशुल्क वितरित किया जाता है।",
+        privacyLink: "गोपनीयता नीति",
+        footerNote: "MangaFolio के लिए निःशुल्क सैंपल डाउनलोड पेज"
+      },
+      id: {
+        pageTitle: "MangaFolio — Manga Sampel Gratis",
+        langLabel: "Bahasa",
+        badge: "Sampel Gratis · Edisi Inggris · Vol. 1",
+        heroTitle: "Unduh Manga Sampel Gratis",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (Edisi Inggris)",
+        heroDesc: "Belum punya file manga? Unduh volume sampel resmi gratis ini dan langsung coba baca di MangaFolio. File ZIP dapat dibuka langsung tanpa perlu diekstrak.",
+        downloadButton: "Unduh ZIP Sampel (~300 MB)",
+        fileSizeLabel: "Ukuran",
+        formatLabel: "Format",
+        wifiNote: "Disarankan menggunakan Wi-Fi (~300 MB)",
+        englishContentNote: "Catatan: Teks manga di dalam volume sampel ini berbahasa Inggris.",
+        stepsTitle: "Cara membuka di MangaFolio",
+        step1Title: "Unduh file ZIP",
+        step1Desc: "Ketuk tombol di atas lalu pilih Unduh di Safari.",
+        step2Title: "Buka MangaFolio",
+        step2Desc: "Ketuk Buka File di iPhone atau iPad, atau seret dan lepas file di Mac.",
+        step3Title: "Pilih file ZIP dan mulai membaca",
+        step3Desc: "Pilih file ZIP yang telah diunduh dari Unduhan. MangaFolio membukanya langsung tanpa perlu diekstrak.",
+        moreTitle: "Volume lainnya & edisi Jepang",
+        moreDesc: "Seluruh 13 volume dan edisi bahasa Jepang tersedia gratis di situs resmi.",
+        moreSiteNote: "Catatan: Halaman resmi berbahasa Jepang.",
+        moreButton: "Kunjungi Situs Resmi",
+        creditsTitle: "Kredit & Lisensi",
+        creditsDesc: "Volume ini didistribusikan secara gratis sesuai ketentuan penggunaan sekunder resmi dari Sato Manga Works (Manga on Web).",
+        privacyLink: "Kebijakan Privasi",
+        footerNote: "Halaman unduhan sampel gratis untuk MangaFolio"
+      },
+      it: {
+        pageTitle: "MangaFolio — Manga di prova gratuito",
+        langLabel: "Lingua",
+        badge: "Campione gratuito · Edizione inglese · Vol. 1",
+        heroTitle: "Scarica un manga di prova gratuito",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (Edizione inglese)",
+        heroDesc: "Non hai ancora file manga? Scarica questo primo volume ufficiale gratuito e provalo subito in MangaFolio. Il file ZIP può essere aperto direttamente senza decomprimerlo.",
+        downloadButton: "Scarica il ZIP di prova (~300 MB)",
+        fileSizeLabel: "Dimensione",
+        formatLabel: "Formato",
+        wifiNote: "Wi-Fi consigliato (~300 MB)",
+        englishContentNote: "Nota: il testo del manga in questo volume di prova è in inglese.",
+        stepsTitle: "Come aprirlo in MangaFolio",
+        step1Title: "Scarica il file ZIP",
+        step1Desc: "Tocca il pulsante qui sopra e seleziona Scarica in Safari.",
+        step2Title: "Apri MangaFolio",
+        step2Desc: "Tocca Apri file su iPhone o iPad, oppure trascina il file su Mac.",
+        step3Title: "Seleziona il file ZIP e leggi",
+        step3Desc: "Scegli il file ZIP scaricato dalla cartella Download. MangaFolio lo apre direttamente senza estrarlo.",
+        moreTitle: "Altri volumi ed edizione giapponese",
+        moreDesc: "Tutti i 13 volumi e l’edizione giapponese sono disponibili gratuitamente sul sito ufficiale.",
+        moreSiteNote: "Nota: la pagina ufficiale è in giapponese.",
+        moreButton: "Visita il sito ufficiale",
+        creditsTitle: "Crediti e licenza",
+        creditsDesc: "Questo volume è distribuito gratuitamente in conformità con i termini ufficiali di riutilizzo di Sato Manga Works (Manga on Web).",
+        privacyLink: "Informativa sulla privacy",
+        footerNote: "Pagina di download gratuito del campione per MangaFolio"
+      },
+      ko: {
+        pageTitle: "MangaFolio — 무료 샘플 만화",
+        langLabel: "언어",
+        badge: "무료 샘플 · 영문판 · 1권",
+        heroTitle: "무료 샘플 만화 다운로드",
+        heroSubtitle: "Give My Regards to Black Jack — 1권 (영문판)",
+        heroDesc: "아직 만화 파일이 없으신가요? 공식 무료 샘플 1권을 다운로드하여 MangaFolio에서 바로 읽어 보세요. ZIP 파일은 압축을 풀지 않고 바로 열 수 있습니다.",
+        downloadButton: "샘플 ZIP 다운로드 (약 300 MB)",
+        fileSizeLabel: "크기",
+        formatLabel: "형식",
+        wifiNote: "Wi-Fi 환경 권장 (약 300 MB)",
+        englishContentNote: "안내: 이 샘플 1권의 만화 본문은 영어로 되어 있습니다.",
+        stepsTitle: "MangaFolio에서 여는 방법",
+        step1Title: "ZIP 파일 다운로드",
+        step1Desc: "위 버튼을 탭하고 Safari에서 다운로드를 선택하세요.",
+        step2Title: "MangaFolio 실행",
+        step2Desc: "iPhone/iPad에서는 파일 열기를 탭하고, Mac에서는 파일을 드래그 앤 드롭하세요.",
+        step3Title: "ZIP 파일 선택 후 바로 읽기",
+        step3Desc: "다운로드 폴더의 ZIP 파일을 선택하면 압축 해제 없이 바로 열립니다.",
+        moreTitle: "전체 권수 및 일본어판",
+        moreDesc: "전 13권과 일본어판은 공식 사이트에서 무료로 다운로드할 수 있습니다.",
+        moreSiteNote: "안내: 공식 페이지는 일본어로 제공됩니다.",
+        moreButton: "공식 사이트 방문",
+        creditsTitle: "크레딧 및 라이선스",
+        creditsDesc: "이 권은 Sato Manga Works(Manga on Web)의 공식 2차 이용 약관에 따라 무료로 배포됩니다.",
+        privacyLink: "개인정보 처리방침",
+        footerNote: "MangaFolio 무료 샘플 다운로드 페이지"
+      },
+      nb: {
+        pageTitle: "MangaFolio — Gratis prøvemanga",
+        langLabel: "Språk",
+        badge: "Gratis prøve · Engelsk utgave · Bind 1",
+        heroTitle: "Last ned en gratis prøvemanga",
+        heroSubtitle: "Give My Regards to Black Jack — Bind 1 (Engelsk utgave)",
+        heroDesc: "Har du ingen mangafiler ennå? Last ned dette offisielle gratis prøvebindet og prøv å lese det med en gang i MangaFolio. ZIP-filen kan åpnes direkte uten utpakking.",
+        downloadButton: "Last ned prøve-ZIP (~300 MB)",
+        fileSizeLabel: "Størrelse",
+        formatLabel: "Format",
+        wifiNote: "Wi-Fi anbefales (~300 MB)",
+        englishContentNote: "Merk: Mangateksten i dette prøvebindet er på engelsk.",
+        stepsTitle: "Slik åpner du i MangaFolio",
+        step1Title: "Last ned ZIP-filen",
+        step1Desc: "Trykk på knappen ovenfor og velg Last ned i Safari.",
+        step2Title: "Åpne MangaFolio",
+        step2Desc: "Trykk på Åpne filer på iPhone eller iPad, eller dra og slipp filen på Mac.",
+        step3Title: "Velg ZIP-filen og les",
+        step3Desc: "Velg den nedlastede ZIP-filen fra Nedlastinger. MangaFolio åpner den direkte uten å pakke den ut.",
+        moreTitle: "Flere bind og japansk utgave",
+        moreDesc: "Alle 13 bind og den japanske utgaven er tilgjengelig gratis på det offisielle nettstedet.",
+        moreSiteNote: "Merk: Den offisielle siden er på japansk.",
+        moreButton: "Besøk offisielt nettsted",
+        creditsTitle: "Kreditering og lisens",
+        creditsDesc: "Dette bindet distribueres gratis i henhold til de offisielle vilkårene for sekundærbruk fra Sato Manga Works (Manga on Web).",
+        privacyLink: "Personvernerklæring",
+        footerNote: "Gratis prøvenedlastingsside for MangaFolio"
+      },
+      pl: {
+        pageTitle: "MangaFolio — Darmowa przykładowa manga",
+        langLabel: "Język",
+        badge: "Darmowa próbka · Edycja angielska · Tom 1",
+        heroTitle: "Pobierz darmową przykładową mangę",
+        heroSubtitle: "Give My Regards to Black Jack — Tom 1 (Edycja angielska)",
+        heroDesc: "Nie masz jeszcze plików mangi? Pobierz ten oficjalny darmowy tom próbny i od razu otwórz go w MangaFolio. Plik ZIP można otworzyć bezpośrednio bez rozpakowywania.",
+        downloadButton: "Pobierz przykładowy ZIP (~300 MB)",
+        fileSizeLabel: "Rozmiar",
+        formatLabel: "Format",
+        wifiNote: "Zalecane Wi-Fi (~300 MB)",
+        englishContentNote: "Uwaga: tekst mangi w tym tomie próbnym jest w języku angielskim.",
+        stepsTitle: "Jak otworzyć w MangaFolio",
+        step1Title: "Pobierz plik ZIP",
+        step1Desc: "Stuknij przycisk powyżej i wybierz Pobierz w Safari.",
+        step2Title: "Otwórz MangaFolio",
+        step2Desc: "Stuknij Otwórz pliki na iPhonie lub iPadzie albo przeciągnij i upuść plik na Macu.",
+        step3Title: "Wybierz plik ZIP i czytaj",
+        step3Desc: "Wybierz pobrany plik ZIP z folderu Pobrane. MangaFolio otworzy go bez rozpakowywania.",
+        moreTitle: "Więcej tomów i edycja japońska",
+        moreDesc: "Wszystkie 13 tomów oraz edycja japońska są dostępne za darmo na oficjalnej stronie.",
+        moreSiteNote: "Uwaga: oficjalna strona jest w języku japońskim.",
+        moreButton: "Odwiedź oficjalną stronę",
+        creditsTitle: "Autorstwo i licencja",
+        creditsDesc: "Ten tom jest udostępniany bezpłatnie zgodnie z oficjalnymi warunkami ponownego wykorzystania Sato Manga Works (Manga on Web).",
+        privacyLink: "Polityka prywatności",
+        footerNote: "Strona darmowej próbki dla MangaFolio"
+      },
+      "pt-BR": {
+        pageTitle: "MangaFolio — Mangá de amostra grátis",
+        langLabel: "Idioma",
+        badge: "Amostra grátis · Edição em inglês · Vol. 1",
+        heroTitle: "Baixar mangá de amostra grátis",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (Edição em inglês)",
+        heroDesc: "Ainda não tem arquivos de mangá? Baixe este primeiro volume oficial gratuito e experimente ler agora mesmo no MangaFolio. O arquivo ZIP abre diretamente sem precisar descompactar.",
+        downloadButton: "Baixar ZIP de amostra (~300 MB)",
+        fileSizeLabel: "Tamanho",
+        formatLabel: "Formato",
+        wifiNote: "Recomendado usar Wi-Fi (~300 MB)",
+        englishContentNote: "Observação: o texto do mangá nesta amostra está em inglês.",
+        stepsTitle: "Como abrir no MangaFolio",
+        step1Title: "Baixe o arquivo ZIP",
+        step1Desc: "Toque no botão acima e escolha Baixar no Safari.",
+        step2Title: "Abra o MangaFolio",
+        step2Desc: "Toque em Abrir Arquivos no iPhone ou iPad, ou arraste e solte o arquivo no Mac.",
+        step3Title: "Selecione o arquivo ZIP e leia",
+        step3Desc: "Escolha o arquivo ZIP baixado em Downloads. O MangaFolio o abre diretamente sem descompactar.",
+        moreTitle: "Mais volumes e edição em japonês",
+        moreDesc: "Todos os 13 volumes e a edição em japonês estão disponíveis gratuitamente no site oficial.",
+        moreSiteNote: "Observação: a página oficial está em japonês.",
+        moreButton: "Visitar site oficial",
+        creditsTitle: "Créditos e licença",
+        creditsDesc: "Este volume é distribuído gratuitamente de acordo com os termos oficiais de uso secundário da Sato Manga Works (Manga on Web).",
+        privacyLink: "Política de Privacidade",
+        footerNote: "Página de download de amostra grátis para MangaFolio"
+      },
+      "pt-PT": {
+        pageTitle: "MangaFolio — Manga de amostra gratuito",
+        langLabel: "Idioma",
+        badge: "Amostra gratuita · Edição em inglês · Vol. 1",
+        heroTitle: "Descarregar manga de amostra gratuito",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (Edição em inglês)",
+        heroDesc: "Ainda não tem ficheiros de manga? Descarregue este primeiro volume oficial gratuito e experimente lê-lo de imediato no MangaFolio. O ficheiro ZIP abre diretamente sem descompactar.",
+        downloadButton: "Descarregar ZIP de amostra (~300 MB)",
+        fileSizeLabel: "Tamanho",
+        formatLabel: "Formato",
+        wifiNote: "Recomenda-se Wi-Fi (~300 MB)",
+        englishContentNote: "Nota: o texto do manga nesta amostra está em inglês.",
+        stepsTitle: "Como abrir no MangaFolio",
+        step1Title: "Descarregue o ficheiro ZIP",
+        step1Desc: "Toque no botão acima e escolha Descarregar no Safari.",
+        step2Title: "Abra o MangaFolio",
+        step2Desc: "Toque em Abrir Ficheiros no iPhone ou iPad, ou arraste e largue o ficheiro no Mac.",
+        step3Title: "Selecione o ficheiro ZIP e leia",
+        step3Desc: "Escolha o ficheiro ZIP na pasta Descargas. O MangaFolio abre-o diretamente sem descompactar.",
+        moreTitle: "Mais volumes e edição japonesa",
+        moreDesc: "Todos os 13 volumes e a edição japonesa estão disponíveis gratuitamente no site oficial.",
+        moreSiteNote: "Nota: a página oficial está em japonês.",
+        moreButton: "Visitar site oficial",
+        creditsTitle: "Créditos e licença",
+        creditsDesc: "Este volume é distribuído gratuitamente ao abrigo dos termos oficiais de utilização secundária da Sato Manga Works (Manga on Web).",
+        privacyLink: "Política de Privacidade",
+        footerNote: "Página de transferência de amostra gratuita para MangaFolio"
+      },
+      ru: {
+        pageTitle: "MangaFolio — Бесплатная пробная манга",
+        langLabel: "Язык",
+        badge: "Бесплатный образец · Английское издание · Том 1",
+        heroTitle: "Скачать бесплатный образец манги",
+        heroSubtitle: "Give My Regards to Black Jack — Том 1 (Английское издание)",
+        heroDesc: "У вас ещё нет файлов манги? Скачайте этот официальный бесплатный том и сразу попробуйте читать его в MangaFolio. Архив ZIP открывается напрямую без распаковки.",
+        downloadButton: "Скачать образец ZIP (~300 MB)",
+        fileSizeLabel: "Размер",
+        formatLabel: "Формат",
+        wifiNote: "Рекомендуется Wi-Fi (~300 MB)",
+        englishContentNote: "Примечание: текст манги в этом пробном томе на английском языке.",
+        stepsTitle: "Как открыть в MangaFolio",
+        step1Title: "Скачайте ZIP-файл",
+        step1Desc: "Нажмите кнопку выше и выберите «Загрузить» в Safari.",
+        step2Title: "Откройте MangaFolio",
+        step2Desc: "Нажмите «Открыть файлы» на iPhone или iPad либо перетащите файл на Mac.",
+        step3Title: "Выберите ZIP-файл и читайте",
+        step3Desc: "Укажите скачанный ZIP-файл в папке «Загрузки». MangaFolio откроет его напрямую без распаковки.",
+        moreTitle: "Другие тома и японское издание",
+        moreDesc: "Все 13 томов и японское издание доступны бесплатно на официальном сайте.",
+        moreSiteNote: "Примечание: официальная страница на японском языке.",
+        moreButton: "Перейти на официальный сайт",
+        creditsTitle: "Авторство и лицензия",
+        creditsDesc: "Этот том распространяется бесплатно в соответствии с официальными условиями вторичного использования Sato Manga Works (Manga on Web).",
+        privacyLink: "Политика конфиденциальности",
+        footerNote: "Страница загрузки бесплатного образца для MangaFolio"
+      },
+      "es-419": {
+        pageTitle: "MangaFolio — Manga de muestra gratis",
+        langLabel: "Idioma",
+        badge: "Muestra gratis · Edición en inglés · Vol. 1",
+        heroTitle: "Descarga un manga de muestra gratis",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (Edición en inglés)",
+        heroDesc: "¿Todavía no tienes archivos de manga? Descarga este primer volumen oficial gratis y pruébalo al instante en MangaFolio. El archivo ZIP se abre directamente sin descomprimir.",
+        downloadButton: "Descargar ZIP de muestra (~300 MB)",
+        fileSizeLabel: "Tamaño",
+        formatLabel: "Formato",
+        wifiNote: "Se recomienda Wi-Fi (~300 MB)",
+        englishContentNote: "Nota: el texto del manga en este volumen de muestra está en inglés.",
+        stepsTitle: "Cómo abrirlo en MangaFolio",
+        step1Title: "Descarga el archivo ZIP",
+        step1Desc: "Toca el botón de arriba y elige Descargar en Safari.",
+        step2Title: "Abre MangaFolio",
+        step2Desc: "Toca Abrir archivos en iPhone o iPad, o arrastra y suelta el archivo en Mac.",
+        step3Title: "Selecciona el ZIP y lee",
+        step3Desc: "Elige el archivo ZIP desde Descargas. MangaFolio lo abre directamente sin descomprimir.",
+        moreTitle: "Más volúmenes y edición japonesa",
+        moreDesc: "Los 13 volúmenes y la edición en japonés están disponibles gratis en el sitio oficial.",
+        moreSiteNote: "Nota: la página oficial está en japonés.",
+        moreButton: "Visitar sitio oficial",
+        creditsTitle: "Créditos y licencia",
+        creditsDesc: "Este volumen se distribuye de forma gratuita de acuerdo con los términos oficiales de uso secundario de Sato Manga Works (Manga on Web).",
+        privacyLink: "Política de privacidad",
+        footerNote: "Página de descarga de muestra gratis para MangaFolio"
+      },
+      es: {
+        pageTitle: "MangaFolio — Manga de muestra gratis",
+        langLabel: "Idioma",
+        badge: "Muestra gratis · Edición en inglés · Vol. 1",
+        heroTitle: "Descarga un manga de muestra gratis",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (Edición en inglés)",
+        heroDesc: "¿Aún no tienes archivos de manga? Descarga este primer volumen oficial gratuito y pruébalo enseguida en MangaFolio. El archivo ZIP se abre directamente sin descomprimirlo.",
+        downloadButton: "Descargar ZIP de muestra (~300 MB)",
+        fileSizeLabel: "Tamaño",
+        formatLabel: "Formato",
+        wifiNote: "Se recomienda Wi-Fi (~300 MB)",
+        englishContentNote: "Nota: el texto del manga en este volumen de muestra está en inglés.",
+        stepsTitle: "Cómo abrirlo en MangaFolio",
+        step1Title: "Descarga el archivo ZIP",
+        step1Desc: "Pulsa el botón de arriba y selecciona Descargar en Safari.",
+        step2Title: "Abre MangaFolio",
+        step2Desc: "Pulsa Abrir archivos en iPhone o iPad, o arrastra y suelta el archivo en Mac.",
+        step3Title: "Elige el ZIP y empieza a leer",
+        step3Desc: "Selecciona el archivo ZIP en Descargas. MangaFolio lo abre directamente sin descomprimirlo.",
+        moreTitle: "Más volúmenes y edición japonesa",
+        moreDesc: "Los 13 volúmenes y la edición japonesa están disponibles gratis en el sitio oficial.",
+        moreSiteNote: "Nota: la página oficial está en japonés.",
+        moreButton: "Ir al sitio oficial",
+        creditsTitle: "Créditos y licencia",
+        creditsDesc: "Este volumen se distribuye gratuitamente conforme a las condiciones oficiales de uso secundario de Sato Manga Works (Manga on Web).",
+        privacyLink: "Política de privacidad",
+        footerNote: "Página de descarga de muestra gratuita para MangaFolio"
+      },
+      sv: {
+        pageTitle: "MangaFolio — Gratis provmanga",
+        langLabel: "Språk",
+        badge: "Gratis provexemplar · Engelsk utgåva · Vol. 1",
+        heroTitle: "Ladda ner en gratis provmanga",
+        heroSubtitle: "Give My Regards to Black Jack — Vol. 1 (Engelsk utgåva)",
+        heroDesc: "Har du inga mangafiler än? Ladda ner den här officiella gratisvolymen och prova att läsa den direkt i MangaFolio. ZIP-filen öppnas direkt utan att packas upp.",
+        downloadButton: "Ladda ner prov-ZIP (~300 MB)",
+        fileSizeLabel: "Storlek",
+        formatLabel: "Format",
+        wifiNote: "Wi-Fi rekommenderas (~300 MB)",
+        englishContentNote: "Obs: mangatexten i denna provvolym är på engelska.",
+        stepsTitle: "Så öppnar du i MangaFolio",
+        step1Title: "Ladda ner ZIP-filen",
+        step1Desc: "Tryck på knappen ovan och välj Hämta i Safari.",
+        step2Title: "Öppna MangaFolio",
+        step2Desc: "Tryck på Öppna filer på iPhone eller iPad, eller dra och släpp filen på Mac.",
+        step3Title: "Välj ZIP-filen och läs",
+        step3Desc: "Välj den hämtade ZIP-filen från Hämtade filer. MangaFolio öppnar den direkt utan uppackning.",
+        moreTitle: "Fler volymer och japansk utgåva",
+        moreDesc: "Alla 13 volymer och den japanska utgåvan finns gratis på den officiella webbplatsen.",
+        moreSiteNote: "Obs: den officiella sidan är på japanska.",
+        moreButton: "Besök officiell webbplats",
+        creditsTitle: "Kreditering och licens",
+        creditsDesc: "Denna volym distribueras kostnadsfritt i enlighet med de officiella villkoren för sekundär användning från Sato Manga Works (Manga on Web).",
+        privacyLink: "Integritetspolicy",
+        footerNote: "Gratis provnedladdningssida för MangaFolio"
+      },
+      th: {
+        pageTitle: "MangaFolio — มังงะตัวอย่างฟรี",
+        langLabel: "ภาษา",
+        badge: "ตัวอย่างฟรี · ฉบับภาษาอังกฤษ · เล่ม 1",
+        heroTitle: "ดาวน์โหลดมังงะตัวอย่างฟรี",
+        heroSubtitle: "Give My Regards to Black Jack — เล่ม 1 (ฉบับภาษาอังกฤษ)",
+        heroDesc: "ยังไม่มีไฟล์มังงะใช่ไหม? ดาวน์โหลดตัวอย่างเล่มแรกอย่างเป็นทางการฟรี แล้วลองเปิดอ่านใน MangaFolio ได้ทันที เปิดไฟล์ ZIP ได้โดยไม่ต้องแตกไฟล์",
+        downloadButton: "ดาวน์โหลดไฟล์ ZIP ตัวอย่าง (~300 MB)",
+        fileSizeLabel: "ขนาด",
+        formatLabel: "รูปแบบ",
+        wifiNote: "แนะนำให้ใช้ Wi-Fi (~300 MB)",
+        englishContentNote: "หมายเหตุ: เนื้อหามังงะในเล่มตัวอย่างนี้เป็นภาษาอังกฤษ",
+        stepsTitle: "วิธีเปิดใน MangaFolio",
+        step1Title: "ดาวน์โหลดไฟล์ ZIP",
+        step1Desc: "แตะปุ่มด้านบนแล้วเลือกดาวน์โหลดใน Safari",
+        step2Title: "เปิดแอป MangaFolio",
+        step2Desc: "แตะเปิดไฟล์บน iPhone หรือ iPad หรือลากแล้ววางไฟล์บน Mac",
+        step3Title: "เลือกไฟล์ ZIP แล้วเริ่มอ่าน",
+        step3Desc: "เลือกไฟล์ ZIP จากโฟลเดอร์ดาวน์โหลด MangaFolio จะเปิดให้อ่านได้ทันทีโดยไม่ต้องแตกไฟล์",
+        moreTitle: "เล่มอื่น ๆ และฉบับภาษาญี่ปุ่น",
+        moreDesc: "สามารถดาวน์โหลดครบทั้ง 13 เล่มและฉบับภาษาญี่ปุ่นได้ฟรีที่เว็บไซต์ทางการ",
+        moreSiteNote: "หมายเหตุ: หน้าเว็บไซต์ทางการเป็นภาษาญี่ปุ่น",
+        moreButton: "ไปยังเว็บไซต์ทางการ",
+        creditsTitle: "เครดิตและสัญญาอนุญาต",
+        creditsDesc: "เล่มนี้เผยแพร่ฟรีตามเงื่อนไขการใช้งานทุติยภูมิอย่างเป็นทางการของ Sato Manga Works (Manga on Web)",
+        privacyLink: "นโยบายความเป็นส่วนตัว",
+        footerNote: "หน้าดาวน์โหลดตัวอย่างฟรีสำหรับ MangaFolio"
+      },
+      tr: {
+        pageTitle: "MangaFolio — Ücretsiz Örnek Manga",
+        langLabel: "Dil",
+        badge: "Ücretsiz Örnek · İngilizce Sürüm · Cilt 1",
+        heroTitle: "Ücretsiz Örnek Manga İndir",
+        heroSubtitle: "Give My Regards to Black Jack — Cilt 1 (İngilizce Sürüm)",
+        heroDesc: "Henüz manga dosyanız yok mu? Bu resmi ücretsiz örnek cildi indirin ve hemen MangaFolio içinde okumayı deneyin. ZIP dosyası çıkarılmadan doğrudan açılabilir.",
+        downloadButton: "Örnek ZIP’i İndir (~300 MB)",
+        fileSizeLabel: "Boyut",
+        formatLabel: "Biçim",
+        wifiNote: "Wi-Fi önerilir (~300 MB)",
+        englishContentNote: "Not: Bu örnek ciltteki manga metni İngilizcedir.",
+        stepsTitle: "MangaFolio’da nasıl açılır",
+        step1Title: "ZIP dosyasını indirin",
+        step1Desc: "Yukarıdaki düğmeye dokunun ve Safari’de İndir’i seçin.",
+        step2Title: "MangaFolio’yu açın",
+        step2Desc: "iPhone veya iPad’de Dosya Aç’a dokunun ya da Mac’te dosyayı sürükleyip bırakın.",
+        step3Title: "ZIP dosyasını seçin ve okuyun",
+        step3Desc: "İndirilenler klasöründen ZIP dosyasını seçin. MangaFolio dosyayı çıkarmadan doğrudan açar.",
+        moreTitle: "Diğer ciltler ve Japonca sürüm",
+        moreDesc: "Tüm 13 cilt ve Japonca sürüm resmi web sitesinde ücretsiz olarak sunulmaktadır.",
+        moreSiteNote: "Not: Resmi sayfa Japoncadır.",
+        moreButton: "Resmi Siteyi Ziyaret Et",
+        creditsTitle: "Katkı ve Lisans",
+        creditsDesc: "Bu cilt, Sato Manga Works (Manga on Web) resmi ikincil kullanım koşullarına uygun olarak ücretsiz dağıtılmaktadır.",
+        privacyLink: "Gizlilik Politikası",
+        footerNote: "MangaFolio ücretsiz örnek indirme sayfası"
+      },
+      uk: {
+        pageTitle: "MangaFolio — Безкоштовний зразок манґи",
+        langLabel: "Мова",
+        badge: "Безкоштовний зразок · Англійське видання · Том 1",
+        heroTitle: "Завантажити безкоштовний зразок манґи",
+        heroSubtitle: "Give My Regards to Black Jack — Том 1 (Англійське видання)",
+        heroDesc: "Ще не маєте файлів манґи? Завантажте цей офіційний безкоштовний том і спробуйте читати його одразу в MangaFolio. ZIP-файл відкривається напряму без розпакування.",
+        downloadButton: "Завантажити зразок ZIP (~300 MB)",
+        fileSizeLabel: "Розмір",
+        formatLabel: "Формат",
+        wifiNote: "Рекомендовано Wi-Fi (~300 MB)",
+        englishContentNote: "Примітка: текст манґи в цьому пробному томі англійською мовою.",
+        stepsTitle: "Як відкрити в MangaFolio",
+        step1Title: "Завантажте ZIP-файл",
+        step1Desc: "Натисніть кнопку вище та виберіть «Викачати» в Safari.",
+        step2Title: "Відкрийте MangaFolio",
+        step2Desc: "Натисніть «Відкрити файли» на iPhone або iPad чи перетягніть файл на Mac.",
+        step3Title: "Виберіть ZIP-файл і читайте",
+        step3Desc: "Виберіть завантажений ZIP-файл у папці «Викачане». MangaFolio відкриє його напряму без розпакування.",
+        moreTitle: "Інші томи та японське видання",
+        moreDesc: "Усі 13 томів і японське видання доступні безкоштовно на офіційному сайті.",
+        moreSiteNote: "Примітка: офіційна сторінка японською мовою.",
+        moreButton: "Перейти на офіційний сайт",
+        creditsTitle: "Авторство та ліцензія",
+        creditsDesc: "Цей том розповсюджується безкоштовно відповідно до офіційних умов вторинного використання Sato Manga Works (Manga on Web).",
+        privacyLink: "Політика конфіденційності",
+        footerNote: "Сторінка завантаження безкоштовного зразка для MangaFolio"
+      },
+      vi: {
+        pageTitle: "MangaFolio — Truyện manga mẫu miễn phí",
+        langLabel: "Ngôn ngữ",
+        badge: "Mẫu miễn phí · Bản tiếng Anh · Tập 1",
+        heroTitle: "Tải truyện manga mẫu miễn phí",
+        heroSubtitle: "Give My Regards to Black Jack — Tập 1 (Bản tiếng Anh)",
+        heroDesc: "Bạn chưa có tệp manga nào? Hãy tải tập mẫu chính thức miễn phí này và đọc thử ngay trong MangaFolio. Tệp ZIP có thể mở trực tiếp mà không cần giải nén.",
+        downloadButton: "Tải tệp ZIP mẫu (~300 MB)",
+        fileSizeLabel: "Dung lượng",
+        formatLabel: "Định dạng",
+        wifiNote: "Nên dùng Wi-Fi (~300 MB)",
+        englishContentNote: "Lưu ý: nội dung truyện trong tập mẫu này bằng tiếng Anh.",
+        stepsTitle: "Cách mở trong MangaFolio",
+        step1Title: "Tải tệp ZIP",
+        step1Desc: "Nhấn nút phía trên và chọn Tải về trong Safari.",
+        step2Title: "Mở MangaFolio",
+        step2Desc: "Nhấn Mở tệp trên iPhone hoặc iPad, hoặc kéo thả tệp trên Mac.",
+        step3Title: "Chọn tệp ZIP và đọc ngay",
+        step3Desc: "Chọn tệp ZIP vừa tải trong thư mục Tải về. MangaFolio mở trực tiếp mà không cần giải nén.",
+        moreTitle: "Các tập khác & bản tiếng Nhật",
+        moreDesc: "Toàn bộ 13 tập và bản tiếng Nhật đều có sẵn miễn phí trên trang web chính thức.",
+        moreSiteNote: "Lưu ý: trang chính thức sử dụng tiếng Nhật.",
+        moreButton: "Truy cập trang chính thức",
+        creditsTitle: "Ghi công & giấy phép",
+        creditsDesc: "Tập này được phân phối miễn phí theo điều khoản sử dụng thứ cấp chính thức của Sato Manga Works (Manga on Web).",
+        privacyLink: "Chính sách quyền riêng tư",
+        footerNote: "Trang tải mẫu miễn phí cho MangaFolio"
+      }
+    };
+
+    const SUPPORTED_KEYS = Object.keys(TRANSLATIONS);
+
+    function resolveLanguage(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      const cleaned = raw.trim().replace(/_/g, "-");
+      if (!cleaned) return null;
+      const lower = cleaned.toLowerCase();
+
+      // Exact case-insensitive match
+      for (const key of SUPPORTED_KEYS) {
+        if (key.toLowerCase() === lower) return key;
+      }
+
+      // Chinese script / region normalization
+      if (
+        lower === "zh-tw" ||
+        lower === "zh-hk" ||
+        lower === "zh-mo" ||
+        lower.startsWith("zh-hant")
+      ) {
+        return "zh-Hant";
+      }
+      if (
+        lower === "zh" ||
+        lower === "zh-cn" ||
+        lower === "zh-sg" ||
+        lower.startsWith("zh-hans") ||
+        lower.startsWith("zh-")
+      ) {
+        return "zh-Hans";
+      }
+
+      // Portuguese region normalization
+      if (lower === "pt-br" || lower.startsWith("pt-br-")) return "pt-BR";
+      if (lower === "pt" || lower.startsWith("pt-")) return "pt-PT";
+
+      // Spanish region normalization
+      if (
+        lower === "es-419" ||
+        lower === "es-mx" ||
+        lower === "es-us" ||
+        lower === "es-ar" ||
+        lower === "es-co" ||
+        lower === "es-cl" ||
+        lower === "es-pe"
+      ) {
+        return "es-419";
+      }
+      if (lower === "es" || lower.startsWith("es-")) return "es";
+
+      // Norwegian normalization
+      if (lower === "no" || lower === "nn" || lower.startsWith("nb") || lower.startsWith("no-") || lower.startsWith("nn-")) {
+        return "nb";
+      }
+
+      // Base language prefix match
+      const base = lower.split("-")[0];
+      for (const key of SUPPORTED_KEYS) {
+        if (key.toLowerCase() === base) return key;
+      }
+
+      return null;
+    }
+
+    function detectInitialLanguage() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = resolveLanguage(params.get("lang"));
+      if (fromQuery) return fromQuery;
+
+      const browserLanguages = Array.isArray(navigator.languages) && navigator.languages.length > 0
+        ? navigator.languages
+        : [navigator.language];
+
+      for (const candidate of browserLanguages) {
+        const matched = resolveLanguage(candidate);
+        if (matched) return matched;
+      }
+
+      return "en";
+    }
+
+    function populateLanguageSelector() {
+      const select = document.getElementById("lang-select");
+      select.innerHTML = "";
+      for (const key of SUPPORTED_KEYS) {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = LANGUAGE_NAMES[key] || key;
+        select.appendChild(option);
+      }
+    }
+
+    function applyLanguage(lang, updateQuery) {
+      const safeLang = TRANSLATIONS[lang] ? lang : "en";
+      const t = TRANSLATIONS[safeLang];
+
+      document.documentElement.lang = safeLang;
+      document.documentElement.dir = safeLang === "ar" ? "rtl" : "ltr";
+      document.title = t.pageTitle;
+
+      const select = document.getElementById("lang-select");
+      select.value = safeLang;
+      select.setAttribute("aria-label", t.langLabel);
+
+      document.getElementById("badge-text").textContent = t.badge;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
+      document.getElementById("hero-desc").textContent = t.heroDesc;
+      document.getElementById("download-btn-label").textContent = t.downloadButton;
+      document.getElementById("meta-format").textContent = `${t.formatLabel}: ${CONFIG.sampleFormat}`;
+      document.getElementById("meta-size").textContent = `${t.fileSizeLabel}: ${CONFIG.sampleFileSize}`;
+      document.getElementById("meta-wifi").textContent = t.wifiNote;
+
+      const noteBox = document.getElementById("english-note-box");
+      if (safeLang === "en") {
+        noteBox.classList.add("hidden");
+      } else {
+        noteBox.classList.remove("hidden");
+        document.getElementById("english-note-text").textContent = t.englishContentNote;
+      }
+
+      document.getElementById("steps-title").textContent = t.stepsTitle;
+      document.getElementById("step1-title").textContent = t.step1Title;
+      document.getElementById("step1-desc").textContent = t.step1Desc;
+      document.getElementById("step2-title").textContent = t.step2Title;
+      document.getElementById("step2-desc").textContent = t.step2Desc;
+      document.getElementById("step3-title").textContent = t.step3Title;
+      document.getElementById("step3-desc").textContent = t.step3Desc;
+
+      document.getElementById("more-title").textContent = t.moreTitle;
+      document.getElementById("more-desc").textContent = t.moreDesc;
+      document.getElementById("more-site-note").textContent = t.moreSiteNote;
+      document.getElementById("more-btn-label").textContent = t.moreButton;
+
+      document.getElementById("credits-title").textContent = t.creditsTitle;
+      document.getElementById("credits-desc").textContent = t.creditsDesc;
+      document.getElementById("privacy-link").textContent = t.privacyLink;
+      document.getElementById("footer-note").textContent = t.footerNote;
+
+      if (updateQuery && window.history && typeof window.history.replaceState === "function") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", safeLang);
+        window.history.replaceState({}, "", url.toString());
+      }
+    }
+
+    function init() {
+      document.getElementById("download-btn").href = CONFIG.sampleDownloadUrl;
+      document.getElementById("official-link").href = CONFIG.officialDenshoUrl;
+      document.getElementById("credit-site-link").href = CONFIG.officialDenshoUrl;
+      document.getElementById("privacy-link").href = CONFIG.privacyPolicyUrl;
+
+      populateLanguageSelector();
+
+      const initialLang = detectInitialLanguage();
+      applyLanguage(initialLang, false);
+
+      document.getElementById("lang-select").addEventListener("change", function (event) {
+        applyLanguage(event.target.value, true);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
