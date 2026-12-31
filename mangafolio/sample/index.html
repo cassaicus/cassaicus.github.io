@@ -26,6 +26,7 @@
       --warning-bg: rgba(255, 149, 0, 0.1);
       --warning-text: #9c5700;
       --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      --cover-shadow: 0 10px 26px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -47,6 +48,7 @@
         --warning-bg: rgba(255, 159, 10, 0.16);
         --warning-text: #ffb340;
         --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+        --cover-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
       }
     }
 
@@ -205,6 +207,22 @@
       margin: 0 0 22px;
       color: var(--text-secondary);
       font-size: 0.96rem;
+    }
+
+    .cover-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 22px;
+    }
+
+    .cover-img {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      box-shadow: var(--cover-shadow);
     }
 
     .download-btn {
@@ -429,6 +447,10 @@
         max-width: 155px;
         font-size: 0.82rem;
       }
+
+      .cover-img {
+        max-width: 200px;
+      }
     }
   </style>
 </head>
@@ -451,6 +473,19 @@
         <h1 id="hero-title">Download a Free Sample Manga</h1>
         <p class="subtitle" id="hero-subtitle">Give My Regards to Black Jack — Vol. 1 (English Edition)</p>
         <p class="desc" id="hero-desc"></p>
+
+        <div class="cover-wrap">
+          <img
+            id="cover-img"
+            class="cover-img"
+            src="cover.jpg"
+            alt="Give My Regards to Black Jack — Vol. 1 (English Edition)"
+            width="950"
+            height="1346"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
 
         <a id="download-btn" class="download-btn" href="#" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1381,6 +1416,7 @@
       document.getElementById("hero-title").textContent = t.heroTitle;
       document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
       document.getElementById("hero-desc").textContent = t.heroDesc;
+      document.getElementById("cover-img").alt = t.heroSubtitle;
       document.getElementById("download-btn-label").textContent = t.downloadButton;
       document.getElementById("meta-format").textContent = `${t.formatLabel}: ${CONFIG.sampleFormat}`;
       document.getElementById("meta-size").textContent = `${t.fileSizeLabel}: ${CONFIG.sampleFileSize}`;
