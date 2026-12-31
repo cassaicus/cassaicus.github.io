@@ -12,43 +12,40 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <style>
     :root {
-      --bg: #f5f5f7;
-      --surface: #ffffff;
-      --surface-subtle: #f0f2f5;
-      --text: #1d1d1f;
-      --text-secondary: #5f6368;
-      --text-tertiary: #86868b;
-      --border: rgba(0, 0, 0, 0.08);
-      --accent: #0071e3;
-      --accent-hover: #0062c4;
-      --accent-active: #0051a3;
-      --accent-soft: rgba(0, 113, 227, 0.1);
-      --warning-bg: rgba(255, 149, 0, 0.1);
-      --warning-text: #9c5700;
-      --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-      --cover-shadow: 0 10px 26px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --bg: #ffffff;
+      --surface-subtle: #f5f5f6;
+      --ink: #111113;
+      --ink-secondary: #3f3f46;
+      --ink-muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #0062c4;
+      --accent-hover: #0051a3;
+      --accent-active: #004080;
+      --link: #0062c4;
+      --cover-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 32px;
+      --space-6: 48px;
+      --space-7: 64px;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1012;
-        --surface: #1b1c20;
-        --surface-subtle: #24262c;
-        --text: #f5f5f7;
-        --text-secondary: #b0b3bc;
-        --text-tertiary: #8e919a;
-        --border: rgba(255, 255, 255, 0.1);
-        --accent: #2997ff;
-        --accent-hover: #40a3ff;
-        --accent-active: #1a82e6;
-        --accent-soft: rgba(41, 151, 255, 0.16);
-        --warning-bg: rgba(255, 159, 10, 0.16);
-        --warning-text: #ffb340;
-        --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
-        --cover-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+        --bg: #111113;
+        --surface-subtle: #1a1a1e;
+        --ink: #f4f4f6;
+        --ink-secondary: #d4d4d8;
+        --ink-muted: #a1a1aa;
+        --border: #27272a;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-active: #1e40af;
+        --link: #60a5fa;
+        --cover-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
       }
     }
 
@@ -64,14 +61,15 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans", sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      line-height: 1.65;
       min-height: 100vh;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
-      color: var(--accent);
+      color: var(--link);
       text-decoration: none;
     }
 
@@ -79,10 +77,25 @@
       text-decoration: underline;
     }
 
+    p {
+      text-wrap: pretty;
+    }
+
+    h1, h2 {
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    :lang(ja) h1, :lang(ja) h2 {
+      font-feature-settings: "palt" 1;
+      letter-spacing: -0.03em;
+      word-break: auto-phrase;
+    }
+
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 0 var(--space-4) var(--space-7);
     }
 
     /* Header */
@@ -90,33 +103,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
-      padding: 4px 0;
+      gap: var(--space-3);
+      padding: var(--space-4) 0 var(--space-3);
+      border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--space-2);
       font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.01em;
-      color: var(--text);
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #0071e3, #5856d6);
-      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--bg);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.875rem;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.3);
     }
 
     .lang-picker {
@@ -129,90 +141,59 @@
     .lang-picker select {
       appearance: none;
       -webkit-appearance: none;
-      background: var(--surface);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--ink);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 32px 7px 14px;
+      border-radius: 6px;
+      padding: var(--space-2) var(--space-5) var(--space-2) var(--space-3);
       font: inherit;
       font-size: 0.875rem;
       font-weight: 500;
+      line-height: 1.2;
       cursor: pointer;
-      max-width: 195px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      max-width: 200px;
       transition: border-color 0.15s ease;
     }
 
     html[dir="rtl"] .lang-picker select {
-      padding: 7px 14px 7px 32px;
+      padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
     }
 
-    .lang-picker select:hover,
+    .lang-picker select:hover {
+      border-color: var(--ink-muted);
+    }
+
     .lang-picker select:focus-visible {
-      border-color: var(--accent);
-      outline: none;
+      border-color: var(--link);
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
     }
 
     .lang-chevron {
       position: absolute;
-      inset-inline-end: 12px;
+      inset-inline-end: 10px;
       pointer-events: none;
-      color: var(--text-tertiary);
-      font-size: 0.72rem;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .card-compact {
-      padding: 20px 24px;
-    }
-
-    /* Hero / Sample card */
-    .badge {
+      color: var(--ink-muted);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.45rem, 4vw, 1.85rem);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+    .lang-chevron svg {
+      width: 14px;
+      height: 14px;
     }
 
-    .subtitle {
-      margin: 0 0 14px;
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .desc {
-      margin: 0 0 22px;
-      color: var(--text-secondary);
-      font-size: 0.96rem;
+    /* Hero section */
+    .hero {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: var(--space-5);
+      align-items: start;
+      padding: var(--space-6) 0 0;
     }
 
     .cover-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 0 0 22px;
+      margin: 0;
     }
 
     .cover-img {
@@ -220,97 +201,124 @@
       width: 100%;
       max-width: 240px;
       height: auto;
-      border-radius: var(--radius-sm);
+      border-radius: 4px;
       border: 1px solid var(--border);
       box-shadow: var(--cover-shadow);
     }
 
+    .hero-body {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 var(--space-2);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    h1 {
+      margin: 0 0 var(--space-2);
+      font-size: clamp(1.5rem, 3.4vw, 2.125rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+
+    .subtitle {
+      margin: 0 0 var(--space-3);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    :lang(ja) .subtitle {
+      word-break: auto-phrase;
+    }
+
+    .desc {
+      margin: 0 0 var(--space-4);
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      max-width: 56ch;
+    }
+
     .download-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: var(--space-2);
       width: 100%;
-      padding: 16px 20px;
-      border-radius: var(--radius-md);
+      padding: 14px var(--space-4);
+      border-radius: 8px;
       background: var(--accent);
       color: #ffffff;
-      font-size: 1.02rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
-      transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .download-btn:hover {
       background: var(--accent-hover);
       text-decoration: none;
-      box-shadow: 0 8px 22px rgba(0, 113, 227, 0.34);
     }
 
     .download-btn:active {
       background: var(--accent-active);
-      transform: translateY(1px);
     }
 
     .download-btn:focus-visible {
-      outline: 3px solid var(--accent-soft);
+      outline: 2px solid var(--link);
       outline-offset: 2px;
     }
 
     .download-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
 
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .pill {
-      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-    }
-
-    .pill-warning {
-      background: var(--warning-bg);
-      color: var(--warning-text);
+      gap: var(--space-1) var(--space-3);
+      margin-top: var(--space-3);
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
     }
 
     .english-note {
-      margin: 14px 0 0;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
+      margin: var(--space-3) 0 0;
+      padding: var(--space-1) 0;
+      padding-inline-start: var(--space-3);
+      border-inline-start: 2px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      line-height: 1.6;
     }
 
-    .english-note-icon {
-      flex-shrink: 0;
-      line-height: 1.4;
+    /* Editorial sections */
+    .section {
+      border-top: 1px solid var(--border);
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
     }
 
-    /* Section titles */
     h2 {
-      margin: 0 0 14px;
-      font-size: 1.08rem;
+      margin: 0 0 var(--space-4);
+      font-size: 1.125rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: var(--ink);
     }
 
     /* 3-step guide */
@@ -319,87 +327,101 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
     }
 
     .step {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 14px;
-      align-items: start;
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-3);
     }
 
     .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.92rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      margin-bottom: var(--space-2);
+      line-height: 1;
     }
 
     .step-title {
       font-weight: 600;
-      font-size: 0.96rem;
-      margin: 0 0 2px;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      margin: 0 0 var(--space-1);
+      line-height: 1.4;
     }
 
     .step-desc {
       margin: 0;
-      color: var(--text-secondary);
-      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      line-height: 1.65;
     }
 
-    /* Secondary link card */
-    .secondary-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 12px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .secondary-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      text-decoration: none;
+    /* Secondary section & link */
+    .section-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      max-width: 60ch;
     }
 
     .muted-note {
-      margin: 8px 0 0;
-      font-size: 0.84rem;
-      color: var(--text-tertiary);
+      margin: var(--space-2) 0 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--link);
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .secondary-btn:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
     }
 
     /* Mandatory credits block */
     .credits-desc {
-      margin: 0 0 12px;
-      font-size: 0.89rem;
-      color: var(--text-secondary);
+      margin: 0 0 var(--space-3);
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      max-width: 60ch;
     }
 
     .credits-box {
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
+      padding: var(--space-3);
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
+      border-inline-start: 2px solid var(--border);
+      font-size: 0.875rem;
       line-height: 1.75;
-      color: var(--text);
+      color: var(--ink);
       direction: ltr;
       text-align: left;
+      max-width: 480px;
     }
 
     .credits-box strong {
@@ -408,48 +430,104 @@
 
     /* Footer */
     .footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 0.84rem;
-      color: var(--text-tertiary);
+      border-top: 1px solid var(--border);
+      margin-top: var(--space-6);
+      padding-top: var(--space-4);
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-2) var(--space-4);
     }
 
     .footer-links {
       display: inline-flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .footer-links a {
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--link);
     }
 
     .hidden {
       display: none !important;
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 639px) {
       .container {
-        padding: 14px 14px 36px;
-      }
-
-      .card, .card-compact {
-        padding: 20px 18px;
-        border-radius: 16px;
+        padding: 0 var(--space-3) var(--space-6);
       }
 
       .header {
-        margin-bottom: 18px;
+        padding: var(--space-3) 0;
       }
 
       .lang-picker select {
-        max-width: 155px;
-        font-size: 0.82rem;
+        max-width: 160px;
+        font-size: 0.8125rem;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+        padding-top: var(--space-5);
+      }
+
+      :lang(ja) h1 {
+        word-break: normal;
+      }
+
+      .cover-wrap {
+        display: flex;
+        justify-content: center;
       }
 
       .cover-img {
-        max-width: 200px;
+        max-width: 192px;
+      }
+
+      .download-btn {
+        font-size: 0.9375rem;
+        padding: 14px var(--space-3);
+      }
+
+      .section {
+        margin-top: var(--space-5);
+        padding-top: var(--space-5);
+      }
+
+      h2 {
+        margin-bottom: var(--space-3);
+      }
+
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: var(--space-2);
+        align-items: baseline;
+      }
+
+      .step-num {
+        margin-bottom: 0;
+      }
+
+      .footer {
+        margin-top: var(--space-5);
+        flex-direction: column;
+        gap: var(--space-1);
       }
     }
   </style>
@@ -463,17 +541,16 @@
       </div>
       <div class="lang-picker">
         <select id="lang-select" aria-label="Language"></select>
-        <span class="lang-chevron" aria-hidden="true">▾</span>
+        <span class="lang-chevron" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6l4 4 4-4"></path>
+          </svg>
+        </span>
       </div>
     </header>
 
     <main>
-      <section class="card" aria-labelledby="hero-title">
-        <div class="badge" id="badge-text">Free Sample · English Edition · Vol. 1</div>
-        <h1 id="hero-title">Download a Free Sample Manga</h1>
-        <p class="subtitle" id="hero-subtitle">Give My Regards to Black Jack — Vol. 1 (English Edition)</p>
-        <p class="desc" id="hero-desc"></p>
-
+      <section class="hero" aria-labelledby="hero-title">
         <div class="cover-wrap">
           <img
             id="cover-img"
@@ -487,28 +564,34 @@
           >
         </div>
 
-        <a id="download-btn" class="download-btn" href="#" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12"></path>
-            <path d="m7 10 5 5 5-5"></path>
-            <path d="M5 20h14"></path>
-          </svg>
-          <span id="download-btn-label">Download Sample ZIP (~400 MB)</span>
-        </a>
+        <div class="hero-body">
+          <p class="eyebrow" id="badge-text">Free Sample · English Edition · Vol. 1</p>
+          <h1 id="hero-title">Download a Free Sample Manga</h1>
+          <p class="subtitle" id="hero-subtitle">Give My Regards to Black Jack — Vol. 1 (English Edition)</p>
+          <p class="desc" id="hero-desc"></p>
 
-        <div class="meta-row">
-          <span class="pill" id="meta-format">Format: ZIP (PDF)</span>
-          <span class="pill" id="meta-size">Size: ~400 MB</span>
-          <span class="pill pill-warning" id="meta-wifi">Wi-Fi recommended</span>
-        </div>
+          <a id="download-btn" class="download-btn" href="#" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="m7 10 5 5 5-5"></path>
+              <path d="M5 20h14"></path>
+            </svg>
+            <span id="download-btn-label">Download Sample ZIP (~400 MB)</span>
+          </a>
 
-        <div class="english-note" id="english-note-box">
-          <span class="english-note-icon" aria-hidden="true">ℹ️</span>
-          <span id="english-note-text"></span>
+          <div class="meta-row">
+            <span class="meta-item" id="meta-format">Format: ZIP (PDF)</span>
+            <span class="meta-item" id="meta-size">Size: ~400 MB</span>
+            <span class="meta-item" id="meta-wifi">Wi-Fi recommended</span>
+          </div>
+
+          <p class="english-note" id="english-note-box">
+            <span id="english-note-text"></span>
+          </p>
         </div>
       </section>
 
-      <section class="card card-compact" aria-labelledby="steps-title">
+      <section class="section" aria-labelledby="steps-title">
         <h2 id="steps-title">How to open in MangaFolio</h2>
         <ol class="steps">
           <li class="step">
@@ -535,9 +618,9 @@
         </ol>
       </section>
 
-      <section class="card card-compact" aria-labelledby="more-title">
+      <section class="section" aria-labelledby="more-title">
         <h2 id="more-title">More volumes &amp; Japanese edition</h2>
-        <p class="desc" id="more-desc" style="margin-bottom: 0;"></p>
+        <p class="section-desc" id="more-desc"></p>
         <p class="muted-note" id="more-site-note"></p>
         <a id="official-link" class="secondary-btn" href="https://densho810.com/free/" target="_blank" rel="noopener noreferrer">
           <span id="more-btn-label">Visit Official Site</span>
@@ -545,7 +628,7 @@
         </a>
       </section>
 
-      <section class="card card-compact" aria-labelledby="credits-title">
+      <section class="section" aria-labelledby="credits-title">
         <h2 id="credits-title">Credits &amp; License</h2>
         <p class="credits-desc" id="credits-desc"></p>
         <!-- Mandatory verbatim credit block required by Densho Bato / Sato Manga Works secondary-use terms -->
